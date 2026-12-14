@@ -86,7 +86,7 @@ def _validate_memory(text):
     return parsed
 
 
-def _make_agy_mem0_responder(cache_dir, model, reasoning_effort='low'):
+def _make_agy_mem0_responder(cache_dir, model, reasoning_effort='low', backend='agy'):
     """Bridge Mem0's store.llm.generate_response(messages, ...) to globally cached agy calls."""
     def responder(messages, **kwargs):
         parts = []
@@ -102,7 +102,7 @@ def _make_agy_mem0_responder(cache_dir, model, reasoning_effort='low'):
             prompt,
             cache_dir=cache_dir,
             prefix=f'mem0-{key}',
-            backend='agy',
+            backend=backend,
             model=model,
             reasoning_effort=reasoning_effort,
             timeout=180,
@@ -132,7 +132,7 @@ def _case_ingest_fingerprint(qid, sess_list, *, backend, mdl, reasoning_effort, 
         'version': 3,
         'backend': backend,
         'model': mdl,
-        'reasoning_effort': reasoning_effort if backend in ('codex', 'agy') else '',
+        'reasoning_effort': reasoning_effort if backend in ('codex', 'agy', 'acp') else '',
         'embedder': 'BAAI/bge-small-zh-v1.5+Qdrant/bm25+jieba',
     }
     return hashlib.sha256(dump(payload).encode('utf8')).hexdigest()
@@ -140,7 +140,7 @@ def _case_ingest_fingerprint(qid, sess_list, *, backend, mdl, reasoning_effort, 
 
 def _open_case_store(case_dir, *, backend, url, mdl, key):
     from dbca_memory.retrieval.store import create_store
-    if backend == 'agy':
+    if backend in ('agy', 'acp'):
         return create_store(case_dir)
     return create_store(case_dir, url=url, model=mdl, key=key)
 
@@ -183,9 +183,9 @@ def _run_one_case(
             case_dir, backend=backend, url=url, mdl=mdl, key=key
         )
         try:
-            if backend == 'agy':
+            if backend in ('agy', 'acp'):
                 store.llm.generate_response = _make_agy_mem0_responder(
-                    case_dir / 'llm_cache', mdl, reasoning_effort
+                    case_dir / 'llm_cache', mdl, reasoning_effort, backend
                 )
             # Mem0 can catch extraction errors internally. A failed call must never
             # count as a completed session or produce an ingestion marker.
@@ -194,7 +194,7 @@ def _run_one_case(
 
             def guarded(*args, **kwargs):
                 try:
-                    if backend == 'agy':  # run_cached already holds a slot
+                    if backend in ('agy', 'acp'):  # run_cached already holds a slot
                         return generate(*args, **kwargs)
                     # Use the same cache and scheduler without changing Mem0's own call.
                     payload = dump(['native_mem0_pc_v3', args, kwargs])
@@ -328,8 +328,8 @@ def run_native_mem0(
     if max_llm_concurrency:
         set_max_concurrency(max_llm_concurrency)
     selected = _select_cases(cases, limit_per_kind)
-    if backend == 'agy':
-        url = 'agy-cli'
+    if backend in ('agy', 'acp'):
+        url = backend + '-cli'
         mdl = model or default_model('agy')
         key = 'agy'
     else:
@@ -431,7 +431,7 @@ def main():
     parser.add_argument('--limit-per-kind', type=int, default=None,
                         help='Stratified subset: pick N questions per LongMemEval category')
     parser.add_argument('--out-dir', default=None)
-    parser.add_argument('--backend', choices=('openai', 'agy'), default='openai')
+    parser.add_argument('--backend', choices=('openai', 'agy', 'acp'), default='openai')
     parser.add_argument('--base-url', default=None)
     parser.add_argument('--model', default=None)
     parser.add_argument('--api-key-env', default=None)

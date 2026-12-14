@@ -216,7 +216,7 @@ def extract_online(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cases', nargs='*', default=None)
-    parser.add_argument('--backend', choices=('codex', 'agy', 'gemini', 'openai'), default='agy')
+    parser.add_argument('--backend', choices=('codex', 'agy', 'acp', 'gemini', 'openai'), default='agy')
     parser.add_argument('--model', default=None)
     parser.add_argument('--base-url', default=None)
     parser.add_argument('--api-key-env', default=None)

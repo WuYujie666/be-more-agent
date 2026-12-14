@@ -1,4 +1,4 @@
-"""SQLite relationships around Mem0. The Qdrant memory ID is the L2 key."""
+"""SQLite relationships keyed by user and L2 memory ID."""
 import re
 import sqlite3
 from dbca_memory.paths import DATABASE
@@ -83,7 +83,7 @@ def _format_hit_sources(db, user, hit):
         JOIN sessions USING(user_id,ordinal) WHERE user_id=? AND memory_id=?
         ORDER BY ordinal,turn""", (user, mid)).fetchall()
     if not sources:
-        raise ValueError(f'Unknown or stale Mem0 hit: {mid}')
+        raise ValueError(f'Unknown or stale L2 hit: {mid}')
     i, _, date, role, _ = sources[0]
     line = f'S{i} {date} {role} {hit["memory"]}'
     return line, sources

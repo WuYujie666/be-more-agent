@@ -62,3 +62,4 @@ cache/locomo-zh/
 
 # Local VAD audio and transcripts
 diagnostics/vad/
+/dbca_memory/qwenAPI.txt

@@ -2,13 +2,12 @@
 
 Runs with ZERO LLM calls on PC using an existing shared_mem0 index.
 Measures:
-  1. Storage footprint breakdown (SQLite relations vs Qdrant vectors vs Mem0 history.db)
+  1. SQLite snapshot size including L2 vectors and FTS5
   2. Query & context assembly latency (mean / p50 / p95 in ms) across L1/L2/L3 operations
   3. Relational integrity & temporal consistency checks (FK, partial unique index, triggers, rollback)
 """
 import argparse
 import json
-from pathlib import Path
 import sqlite3
 from statistics import mean
 import time
@@ -26,13 +25,6 @@ def _percentile(values, p):
     ordered = sorted(values)
     idx = min(len(ordered) - 1, int(round((len(ordered) - 1) * p)))
     return ordered[idx]
-
-
-def _dir_bytes(path):
-    path = Path(path)
-    if not path.exists():
-        return 0
-    return sum(f.stat().st_size for f in path.rglob('*') if f.is_file())
 
 
 def run_consistency_suite():
@@ -148,15 +140,9 @@ def benchmark(index_name=None, repeats=5):
         t: db.execute(f'SELECT count(*) FROM {t}').fetchone()[0]
         for t in ('sessions', 'messages', 'episodes', 'sources', 'facts', 'fact_evidence', 'current_facts')
     }
-    store_name, = {data['vecstore'] for data in retrieval.values()}
-    store = DEST / store_name
-    if not (store / 'vectors').is_dir():
-        raise FileNotFoundError(store / 'vectors')
-    storage_bytes = {
-        'relations_sqlite': rel_path.stat().st_size,
-        'qdrant_vectors': _dir_bytes(store / 'vectors'),
-        'mem0_history_db': (store / 'history.db').stat().st_size if (store / 'history.db').exists() else 0,
-    }
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE name='docs'").fetchone():
+        raise ValueError('Expected a SQLite L2 snapshot. Rebuild the legacy ablation first.')
+    storage_bytes = {'sqlite_snapshot': rel_path.stat().st_size}
 
     # Measure SQLite query latencies over real questions
     l1_ms, l3_join_ms, l3_direct_ms, full_ctx_ms = [], [], [], []
@@ -223,11 +209,7 @@ def benchmark(index_name=None, repeats=5):
 
     print(f'=== DB Performance & Consistency Benchmark ({idx_name}) ===')
     print('Row counts:', row_counts)
-    print(
-        f"Storage: SQLite relations={storage_bytes['relations_sqlite']/1024:.1f} KB | "
-        f"Qdrant vectors={storage_bytes['qdrant_vectors']/1024:.1f} KB | "
-        f"Mem0 history.db={storage_bytes['mem0_history_db']/1024:.1f} KB"
-    )
+    print(f"SQLite snapshot including vectors and FTS5: {storage_bytes['sqlite_snapshot']/1024:.1f} KiB")
     print('\nQuery latency (ms per question):')
     for k, v in latencies.items():
         print(f"  {k:24s}: mean={v['mean_ms']:6.3f} ms | p50={v['p50_ms']:6.3f} ms | p95={v['p95_ms']:6.3f} ms")

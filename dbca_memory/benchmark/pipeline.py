@@ -72,7 +72,7 @@ def _run_in_wsl(module, args_list):
         return
     # Keep credentials out of process arguments and CalledProcessError logs.
     env = dict(os.environ, DBCA_RUN=RUN)
-    names = ['DBCA_RUN', 'DBCA_LLM_CONCURRENCY', 'CLOUD_LLM_BASE_URL', 'OPENAI_BASE_URL',
+    names = ['DBCA_RUN', 'DBCA_QWEN', 'DBCA_LLM_CONCURRENCY', 'CLOUD_LLM_BASE_URL', 'OPENAI_BASE_URL',
              'CLOUD_LLM_MODEL', 'CLOUD_LLM_API_KEY', 'GEMINI_API_KEY', 'OPENAI_API_KEY']
     forward = [key for key in names if env.get(key)]
     if env.get('LOCALAPPDATA'):
@@ -87,7 +87,7 @@ def _run_in_wsl(module, args_list):
 def run_pipeline(
     *,
     cases=None,
-    backend='agy',
+    backend=None,
     extract_model=None,
     reader_model=None,
     judge_backend=None,
@@ -110,8 +110,9 @@ def run_pipeline(
     with_raw_rag=False,
     raw_granularity='turn_pair',
 ):
-    if with_native and backend not in ('agy', 'openai'):
-        raise ValueError('Native Mem0 supports --backend agy or openai')
+    backend = backend or ('openai' if os.environ.get('DBCA_QWEN') == '1' else 'agy')
+    if with_native and backend not in ('agy', 'acp', 'openai'):
+        raise ValueError('Native Mem0 supports --backend agy, acp or openai')
     if RUN in ('medium7', 'low30'):
         raise RuntimeError(
             f'Refusing to run incremental pipeline directly inside legacy directory {RUN!r}. '
@@ -155,7 +156,7 @@ def run_pipeline(
         'schema': SINGLE_SESSION_SCHEMA,
         'backend': backend,
         'model': ext_mdl,
-        'effort': reasoning_effort if backend in ('codex', 'agy') else '',
+        'effort': reasoning_effort if backend in ('codex', 'agy', 'acp') else '',
     })
     l2_files = [OUT / f'{q}.json' for q in selected]
     l3_files = [OUT / f'{q}.claims.json' for q in selected]
@@ -188,30 +189,19 @@ def run_pipeline(
         _record('2_align_l2', 'EXECUTED', time.perf_counter() - t0, detail=f'fp={s2_fp[:10]}')
 
     # ---------------- Stage 3 & 5a: Vector Store + Hybrid Retrieval ----------------
-    from dbca_memory.retrieval.shared_mem0 import compute_l2_fingerprint
-    vec_fp = compute_l2_fingerprint(v2_db_path, selected)
-    vecstore_dir = DEST / f'vecstore-{vec_fp[:12]}'
-    vec_existed = all((vecstore_dir / name).exists() for name in ('store_manifest.json', 'mapping.json', 'vectors'))
-
-    ret_cfg = {
-        'top_k': top_k,
-        'pool_k': pool_k,
-        'threshold': threshold,
-        'pool_threshold': pool_thr,
-        'cases': sorted(selected),
-        'questions': question_fp,
-    }
-    ret_fp = _sha({'vec_fp': vec_fp, 'search': ret_cfg})
-    ret_index_dir = DEST / f'index-{vec_fp[:8]}-{ret_fp[:8]}'
+    from dbca_memory.retrieval.sqlite_index import index_paths
+    index_file, ret_index_dir, _ = index_paths(selected, top_k, pool_k, threshold, pool_thr)
+    vec_existed = index_file.is_file()
+    vec_fp, ret_fp = index_file.stem, ret_index_dir.name
     ret_existed = vec_existed and (ret_index_dir / 'retrieval.json').exists()
 
     t0 = time.perf_counter()
     if vec_existed and ret_existed:
         (DEST / 'latest.txt').write_text(ret_index_dir.name, encoding='utf8')
-        _record('3_vector_index', 'REUSED', 0.0, detail=vecstore_dir.name)
+        _record('3_vector_index', 'REUSED', 0.0, detail=index_file.name)
         _record('5a_retrieve_l2', 'REUSED', time.perf_counter() - t0, detail=ret_index_dir.name)
     else:
-        _run_in_wsl('dbca_memory.retrieval.shared_mem0', [
+        _run_in_wsl('dbca_memory.retrieval.sqlite_index', [
             '--cases', *selected,
             '--top-k', str(top_k),
             '--pool-k', str(pool_k),
@@ -220,14 +210,13 @@ def run_pipeline(
         ])
         elapsed_wsl = time.perf_counter() - t0
         _record('3_vector_index', 'REUSED' if vec_existed else 'EXECUTED',
-                0.0 if vec_existed else elapsed_wsl, detail=vecstore_dir.name)
+                0.0 if vec_existed else elapsed_wsl, detail=index_file.name)
         _record('5a_retrieve_l2', 'REUSED' if ret_existed else 'EXECUTED',
                 elapsed_wsl if vec_existed else 0.0, detail=ret_index_dir.name)
 
     # ---------------- Stage 4: SQLite Layered Memory Management (L1+L2+L3) ----------------
     claims_fp = _files_sha(l3_files) if all(p.exists() for p in l3_files) else 'no_causal_claims'
-    mapping_fp = _files_sha([vecstore_dir / 'mapping.json'])
-    l3_fp = _sha({'mapping': mapping_fp, 'alignment': s2_fp, 'vec_fp': vec_fp, 'claims_fp': claims_fp, 'l3_policy': l3_policy})
+    l3_fp = _sha({'alignment': s2_fp, 'vec_fp': vec_fp, 'claims_fp': claims_fp, 'l3_policy': l3_policy})
     rel_cache_path = DEST / f'relations-{l3_fp[:12]}.sqlite3'
 
     # ---------------- Stage 5b: Context Assembly ----------------
@@ -245,7 +234,7 @@ def run_pipeline(
 
     t0 = time.perf_counter()
     rel_existed = rel_cache_path.exists()
-    asm_existed = (ablation_dir / 'ablation_inputs.json').exists()
+    asm_existed = all((ablation_dir / f).is_file() for f in ('ablation_inputs.json', 'relations.sqlite3'))
     if rel_existed and asm_existed:
         _record('4_sqlite_layers', 'REUSED', 0.0, detail=f'{rel_cache_path.name} (policy={l3_policy})')
         _record('5b_context_assemble', 'REUSED', time.perf_counter() - t0, detail=ablation_dir_name)
@@ -335,7 +324,7 @@ def run_pipeline(
         'prompt': rdr_tpl,
         'backend': backend,
         'model': rdr_mdl,
-        'effort': reasoning_effort if backend in ('codex', 'agy') else '',
+        'effort': reasoning_effort if backend in ('codex', 'agy', 'acp') else '',
         'modes': sorted(modes) if modes else 'ALL',
     })
     reader_subdir = f'reader_{rdr_fp[:10]}'
@@ -420,10 +409,10 @@ def run_pipeline(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cases', nargs='*', default=None)
-    parser.add_argument('--backend', choices=('codex', 'agy', 'gemini', 'openai'), default='agy')
+    parser.add_argument('--backend', choices=('codex', 'agy', 'acp', 'gemini', 'openai'), default=None)
     parser.add_argument('--extract-model', default=None)
     parser.add_argument('--reader-model', default=None)
-    parser.add_argument('--judge-backend', choices=('codex', 'agy', 'gemini', 'openai'), default=None)
+    parser.add_argument('--judge-backend', choices=('codex', 'agy', 'acp', 'gemini', 'openai'), default=None)
     parser.add_argument('--judge-model', default=None)
     parser.add_argument('--reasoning-effort', default='low')
     parser.add_argument('--workers', type=int, default=8)

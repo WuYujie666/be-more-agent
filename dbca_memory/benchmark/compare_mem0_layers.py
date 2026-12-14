@@ -3,13 +3,14 @@ import argparse
 import json
 import shutil
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 from statistics import mean
 
 from dbca_memory.benchmark.consolidate import load_causal_claims
-from dbca_memory.benchmark.layer_pilot import CASES, OUT, ROOT
+from dbca_memory.benchmark.layer_pilot import OUT, ROOT
 from dbca_memory.benchmark.alignment import source
-from dbca_memory.core.mem0_layers import ABLATION_MODES, ablation_contexts, connect, link
+from dbca_memory.core.mem0_layers import ABLATION_MODES, SCHEMA, ablation_contexts, link
 from dbca_memory.paths import DEST
 
 
@@ -44,14 +45,19 @@ def build_ablation(
     cache = json.loads((path / 'retrieval.json').read_text(encoding='utf8'))
     old = source(OUT / 'memory_v2.sqlite3')
     gold = source(ROOT / 'evaluation.sqlite3')
-    selected = cases if cases else list(CASES)
+    selected = cases or list(cache)
 
     if relations_path:
         shutil.copyfile(Path(relations_path), path / 'relations.sqlite3')
         db = source(path / 'relations.sqlite3')
         claim_sources = {u: 'reused_relations' for u in selected}
     else:
-        db = connect()
+        # The final snapshot carries its own L2 text, vectors and FTS5 tables.
+        index_file, = {cache[u]['sqlite_index'] for u in selected}
+        db = sqlite3.connect(':memory:')
+        with closing(source(DEST / index_file)) as index_db:
+            index_db.backup(db)
+        db.executescript(SCHEMA.read_text(encoding='utf8'))
         claim_sources = {}
         with db:
             db.executemany(
@@ -64,7 +70,6 @@ def build_ablation(
                     FROM messages m JOIN sessions s ON s.id=m.session_id"""),
             )
             for user in selected:
-                data = cache[user]
                 facts = {} if l3_policy == 'none' else load_causal_claims(old, user)
                 claim_sources[user] = 'l3_disabled' if l3_policy == 'none' else 'causal_per_session_l3'
                 if l3_policy == 'single_only':
@@ -77,8 +82,13 @@ def build_ablation(
                     FROM episodes e JOIN messages m ON m.id=e.message_id JOIN sessions s ON s.id=m.session_id
                     WHERE e.user_id=? ORDER BY s.ordinal,m.turn_index,e.id""", (user,)):
                     claims = facts.get(eid, [])
-                    link(db, user, data['mapping'][str(eid)], subject, attr, [(i, j)], claims)
-        assert not db.execute('PRAGMA foreign_key_check').fetchall()
+                    link(db, user, str(eid), subject, attr, [(i, j)], claims)
+            if db.execute('PRAGMA foreign_key_check').fetchall():
+                raise ValueError('Broken memory references')
+            missing = db.execute('''SELECT user_id,memory_id FROM episodes
+                EXCEPT SELECT user_id,mid FROM docs LIMIT 1''').fetchone()
+            if missing or db.execute('SELECT (SELECT count(*) FROM episodes)<>(SELECT count(*) FROM docs)').fetchone()[0]:
+                raise ValueError('L2 documents do not match the selected episodes')
         target = sqlite3.connect(path / 'relations.sqlite3')
         db.backup(target)
         target.close()
@@ -92,7 +102,7 @@ def build_ablation(
         hits = data['hits']
         search_cfg = data['search_config']
         pool = data['hits_pool']
-        budget_source = f"mem0_pool(thr={search_cfg['pool_threshold']},n={len(pool)})"
+        budget_source = f"sqlite_pool(thr={search_cfg['pool_threshold']},n={len(pool)})"
 
         ctxs, stats = ablation_contexts(
             db,

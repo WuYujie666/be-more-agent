@@ -214,7 +214,7 @@ def main():
     parser.add_argument('index', nargs='?', default=None, help='Index folder under shared_mem0/')
     parser.add_argument('--modes', nargs='*', default=None)
     parser.add_argument('--cases', nargs='*', default=None)
-    parser.add_argument('--backend', choices=('codex', 'agy', 'gemini', 'openai'), default='codex')
+    parser.add_argument('--backend', choices=('codex', 'agy', 'acp', 'gemini', 'openai'), default='codex')
     parser.add_argument('--model', default=None)
     parser.add_argument('--base-url', default=None)
     parser.add_argument('--api-key-env', default=None)

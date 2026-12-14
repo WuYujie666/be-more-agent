@@ -192,11 +192,13 @@ def sanitize_tag(text):
 def default_model(backend):
     if backend == 'codex':
         return 'gpt-6-luna'
-    if backend == 'agy':
+    if backend in ('agy', 'acp'):
         return 'gemini-4-hydrogen-low'
     if backend == 'gemini':
         return 'gemini-2.5-flash'
     if backend == 'openai':
+        if os.environ.get('DBCA_QWEN') == '1':
+            return 'qwen3.7-flash'
         dotenv = load_dotenv()
         return _env_or_dotenv('CLOUD_LLM_MODEL', dotenv, 'deepseek-chat')
     raise ValueError(f'Unknown backend: {backend}')
@@ -206,11 +208,13 @@ def default_judge_model(backend):
     """Stronger independent judge model default to reduce self-judging bias."""
     if backend == 'codex':
         return 'gpt-6.2-sol'
-    if backend == 'agy':
+    if backend in ('agy', 'acp'):
         return 'gemini-4-neon-low'
     if backend == 'gemini':
         return 'gemini-2.5-pro'
     if backend == 'openai':
+        if os.environ.get('DBCA_QWEN') == '1':
+            return 'qwen3.8-flash'
         dotenv = load_dotenv()
         return _env_or_dotenv('CLOUD_JUDGE_MODEL', dotenv) or default_model(backend)
     raise ValueError(f'Unknown backend: {backend}')
@@ -291,7 +295,7 @@ def compute_cache_hash(
     temperature=0.0,
 ):
     """Identify an exact request, including endpoint and reasoning settings."""
-    eff_v2 = reasoning_effort if backend in ('codex', 'agy') else ''
+    eff_v2 = reasoning_effort if backend in ('codex', 'agy', 'acp') else ''
     v2_payload = {
         'v': 2,
         'backend': backend,
@@ -370,6 +374,31 @@ def _find_agy():
     return None
 
 
+def _schema_prompt(prompt, schema):
+    full_prompt = prompt
+    if schema is not None:
+        full_prompt += (
+            '\n\n请严格只输出符合以下 JSON Schema 的合法 JSON 对象，不要输出任何额外文字：\n'
+            + json.dumps(schema, ensure_ascii=False, separators=(',', ':'))
+        )
+    return full_prompt
+
+
+def _call_acp(prompt, *, model, schema, timeout, reasoning_effort):
+    from dbca_memory.benchmark.acp_pool import pool
+    exe = _find_agy()
+    if not exe:
+        raise _PermanentLLMError('AGY CLI not found')
+    if not model.endswith('-' + reasoning_effort):
+        raise _PermanentLLMError('ACP requires an explicit model ID matching the effort suffix')
+    root = REPO_ROOT / 'runtime' / 'acp'
+    root.mkdir(parents=True, exist_ok=True)
+    text = pool.ask([exe, 'acp', '--disable-telemetry', '--sandbox'], root, model,
+                    'Do not use tools. Answer only from the provided input.\n' +
+                    _schema_prompt(prompt, schema), timeout)
+    return text, None
+
+
 def _call_agy(prompt, *, model, schema, workdir, log_path, timeout, reasoning_effort='low'):
     exe = _find_agy()
     if not exe:
@@ -442,6 +471,12 @@ def _call_gemini(prompt, *, model, schema, workdir, log_path, timeout):
 
 
 def _resolve_openai_url_and_key(base_url=None, api_key_env=None):
+    if os.environ.get('DBCA_QWEN') == '1':
+        endpoint = 'https://maas.qianwenaiapi.com/compatible-mode/v1'
+        if (base_url and base_url.rstrip('/') != endpoint) or api_key_env:
+            raise ValueError('DBCA_QWEN uses only the official endpoint and local key file')
+        key = (REPO_ROOT / 'dbca_memory' / 'qwenAPI.txt').read_text(encoding='utf-8-sig').strip()
+        return endpoint, key
     dotenv = load_dotenv()
     if api_key_env:
         api_key = _env_or_dotenv(api_key_env, dotenv)
@@ -467,12 +502,7 @@ def _call_openai(prompt, *, model, schema, base_url=None, api_key_env=None, time
         raise _PermanentLLMError(
             'Missing API key. Set CLOUD_LLM_API_KEY / GEMINI_API_KEY / OPENAI_API_KEY in environment or .env'
         )
-    full_prompt = prompt
-    if schema is not None:
-        full_prompt += (
-            '\n\n请严格只输出符合以下 JSON Schema 的合法 JSON 对象，不要输出任何额外文字：\n'
-            + json.dumps(schema, ensure_ascii=False, separators=(',', ':'))
-        )
+    full_prompt = _schema_prompt(prompt, schema)
     client = OpenAI(base_url=url, api_key=api_key, timeout=timeout, max_retries=0)
     kwargs = {
         'model': model,
@@ -632,6 +662,11 @@ def run_cached(
                         text = _call_codex(
                             prompt, model=model, schema=schema, workdir=work_dir,
                             log_path=log_path, timeout=timeout, reasoning_effort=reasoning_effort,
+                        )
+                    elif backend == 'acp':
+                        text, usage = _call_acp(
+                            prompt, model=model, schema=schema, timeout=timeout,
+                            reasoning_effort=reasoning_effort,
                         )
                     elif backend == 'agy':
                         text, usage = _call_agy(
