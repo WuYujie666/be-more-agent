@@ -230,6 +230,7 @@ def run_pipeline(
 
     # ---------------- Stage 5b: Context Assembly ----------------
     asm_fp = _sha({
+        'direct_l3_order': 'score_evidence_newest_v2',
         'ret_fp': ret_fp,
         'results': _files_sha([ret_index_dir / 'retrieval.json']),
         'l3_fp': l3_fp,

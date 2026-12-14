@@ -122,9 +122,10 @@ def query_current_facts(db, user, question, limit=4):
         overlap_all = len(q_tokens & all_tokens)
         score = overlap_pred * 2.0 + overlap_all
         if score >= 2.0:
-            scored.append((score, ev_cnt, valid_from, fid, content, valid_from, ev_cnt))
-    scored.sort(key=lambda x: (-x[0], -x[1], x[2]), reverse=False)
-    return [(fid, content, vf, cnt) for _, _, _, fid, content, vf, cnt in scored[:limit]]
+            scored.append((score, ev_cnt, fid, content, valid_from))
+    # Stable sort preserves SQL's newest-first order for equal scores and evidence counts.
+    scored.sort(key=lambda x: (-x[0], -x[1]))
+    return [(fid, content, vf, cnt) for _, cnt, fid, content, vf in scored[:limit]]
 
 
 def ablation_contexts(

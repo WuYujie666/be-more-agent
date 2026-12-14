@@ -118,6 +118,14 @@ class LayersTest(unittest.TestCase):
         self.assertNotIn('原文', ctxs['l2_budget'])
         self.assertNotIn('当前事实', ctxs['l2_budget'])
 
+    def test_direct_l3_ties_prefer_newest_before_limit(self):
+        with self.db:
+            for i, hobby in [(4, '游泳'), (5, '跑步')]:
+                save_session(self.db, 'u', i, f'2026-01-0{i}', [{'role': 'user', 'content': hobby}])
+                link(self.db, 'u', str(i), '用户', '爱好', [(i, 0)], [('爱好', hobby, False)])
+        result = query_current_facts(self.db, 'u', '爱好', limit=1)
+        self.assertEqual([row[1:] for row in result], [('用户的爱好：跑步', '2026-01-05', 1)])
+
     def test_direct_l3_query_even_without_l2_link(self):
         with self.db:
             save_session(self.db, 'u', 4, '2026-01-04', [{'role': 'user', 'content': '今天天气很好。'}])
