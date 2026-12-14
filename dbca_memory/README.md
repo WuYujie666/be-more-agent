@@ -68,13 +68,14 @@ $env:DBCA_QWEN = '1'
 $env:DBCA_RUN = 'sqlite_pilot'
 python -m dbca_memory.benchmark.pipeline --backend openai --cases 830ce83f 1903aded
 python -m dbca_memory.benchmark.pipeline --backend openai --cases 830ce83f 1903aded --l3-policy single_only
-python -m dbca_memory.benchmark.pipeline --backend openai --cases 830ce83f 1903aded --with-native --with-raw-rag
+python -m dbca_memory.benchmark.pipeline --backend openai --cases 830ce83f 1903aded --with-native
 python -m dbca_memory.benchmark.db_perf_bench --repeats 50
 ```
 
 - 默认评估五组共享 L2 的消融。Native Mem0 支持 `agy`、`acp` 和 `openai`。L3 策略可选 `causal`、`single_only` 或 `none`。
 - 显式传入 `--cases` 优先。省略时，运行名以 `low30` 开头会使用[固定 30 题](benchmark/low30.json)，否则使用 7 道开发题。请使用新运行名，保留旧目录 `medium7` 和 `low30`。
-- `--workers` 和 `--max-llm-concurrency` 默认 8，`--native-workers` 默认 2。上限在单个进程内生效。同一用户的 Native Mem0 按会话顺序写入。避免多个进程同时写同一运行目录。
+- 千问模式默认并行提取 32 段会话，回答用 16 个线程，裁判用 32 个线程。开启 `--with-native` 后，Mem0 默认同时处理 16 个用户（可用 `--native-workers 8` 调回先前配置），每个用户内部仍按时间顺序写入。其他模式默认提取 8 段、Mem0 同时处理 2 个用户。
+- `--workers` 同时覆盖提取、回答和裁判的线程数。优先使用各阶段显式传入的 `--reader-workers` 和 `--judge-workers`。`--native-workers` 单独控制 Mem0 用户数。每进程模型请求上限依次取 `--max-llm-concurrency`、`DBCA_LLM_CONCURRENCY`、默认值（千问 32，其他 8）。每个进程按接口与密钥复用 HTTP 连接池。避免多个进程同时写同一运行目录。
 - [请求缓存](benchmark/llm_runner.py)仅复用完整请求指纹匹配且校验通过的结果。全局缓存为 `runtime/longmemeval/_llm_cache/`。已有数据库缺少可验证指纹时会保留旧文件并新建索引，可能需要重新调用模型。
 - 短期限流会退避重试。额度明确耗尽时停止发起新请求。恢复额度后用相同运行名和参数重跑，未完成的 Native Mem0 用户库从头按时间回放，匹配的模型响应可复用。
 
@@ -85,7 +86,7 @@ python -m dbca_memory.benchmark.db_perf_bench --repeats 50
 ```powershell
 $env:DBCA_QWEN = '1'
 $env:DBCA_RUN = 'qwen37_pilot'
-python -m dbca_memory.benchmark.pipeline --backend openai --cases 830ce83f --workers 2 --max-llm-concurrency 2
+python -m dbca_memory.benchmark.pipeline --backend openai --cases 830ce83f --with-native
 ```
 
 `DBCA_QWEN=1` 时流水线默认选择 OpenAI 兼容接口。切换供应商前清除该环境变量。Windows 和 WSL 读取同一份本地文件。

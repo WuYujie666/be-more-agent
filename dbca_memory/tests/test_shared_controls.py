@@ -55,6 +55,46 @@ class SharedControls(unittest.TestCase):
             self.assertEqual(ll.run_cached('judge', backend='agy', validate=_parse_yes_no)['text'], 'yes')
             self.assertEqual(call.call_count, 3)
 
+    def test_qwen_concurrency_defaults(self):
+        with patch.dict(os.environ, {'DBCA_QWEN': '1'}, clear=True):
+            self.assertEqual(ll.concurrency_defaults('openai'), (32, 16, 32))
+            self.assertEqual(ll.downstream_workers('openai', 'reader'), 16)
+            self.assertEqual(ll.downstream_workers('openai', 'judge'), 32)
+            self.assertEqual(ll.downstream_workers('acp', 'judge'), 8)
+            self.assertEqual(ll.concurrency_defaults('acp'), (8, 2, 8))
+            os.environ['DBCA_LLM_CONCURRENCY'] = '12'
+            self.assertEqual(ll.concurrency_defaults('openai'), (32, 16, 12))
+            os.environ['DBCA_QWEN'] = '0'
+            self.assertEqual(ll.concurrency_defaults('openai'), (8, 2, 12))
+
+    def test_api_pool_isolation_and_shutdown(self):
+        sdk = Mock()
+        sdk.OpenAI.side_effect = lambda **kwargs: Mock()
+        with patch.dict('sys.modules', openai=sdk), patch.object(ll, '_CLIENTS', {}):
+            with ThreadPoolExecutor(32) as pool:
+                clients = list(pool.map(lambda _: ll.shared_client('host', 'a'), range(64)))
+            self.assertEqual(sdk.OpenAI.call_count, 1)
+            self.assertTrue(all(c is clients[0] for c in clients))
+            second = ll.shared_client('host', 'b')
+            third = ll.shared_client('other', 'a')
+            self.assertEqual(sdk.OpenAI.call_count, 3)
+            ll._close_clients()
+            for client in (clients[0], second, third):
+                client.close.assert_called_once()
+            self.assertFalse(ll._CLIENTS)
+
+    def test_request_timeout_is_per_call(self):
+        client = Mock()
+        response = client.chat.completions.create.return_value
+        response.usage = None
+        response.choices = [Mock(message=Mock(content='ok'))]
+        with patch.object(ll, 'shared_client', return_value=client), \
+                patch.object(ll, '_resolve_openai_url_and_key', return_value=('host', 'a')):
+            for timeout in (180, 150):
+                ll._call_openai('q', model='test', schema=None, timeout=timeout)
+        calls = client.chat.completions.create.call_args_list
+        self.assertEqual([c.kwargs['timeout'] for c in calls], [180, 150])
+
     def test_endpoint_isolation(self):
         with patch.object(ll, '_call_openai', return_value=('ok', None)) as call:
             for url in ['https://a.invalid', 'https://b.invalid', 'https://a.invalid']:

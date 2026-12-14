@@ -15,6 +15,8 @@ from dbca_memory.benchmark.llm_runner import (
     run_cached,
     sanitize_tag,
     set_max_concurrency,
+    downstream_workers,
+    concurrency_defaults,
     track_stage,
 )
 
@@ -77,13 +79,14 @@ def judge_answers(
     base_url=None,
     api_key_env=None,
     reasoning_effort='low',
-    workers=8,
+    workers=None,
     max_llm_concurrency=None,
     dry_run=False,
     force=False,
 ):
-    if max_llm_concurrency:
-        set_max_concurrency(max_llm_concurrency)
+    if workers is None:
+        workers = downstream_workers(backend, 'judge')
+    set_max_concurrency(concurrency_defaults(backend)[2] if max_llm_concurrency is None else max_llm_concurrency)
     model = model or default_judge_model(backend)
     base = OUT / 'shared_mem0' / index_name / subdir
     if not base.is_dir():
@@ -178,7 +181,7 @@ def main():
     parser.add_argument('--base-url', default=None)
     parser.add_argument('--api-key-env', default=None)
     parser.add_argument('--reasoning-effort', default='low')
-    parser.add_argument('--workers', type=int, default=8)
+    parser.add_argument('--workers', type=int)
     parser.add_argument('--max-llm-concurrency', type=int, default=None)
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--force', action='store_true')

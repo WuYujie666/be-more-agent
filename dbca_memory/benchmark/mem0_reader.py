@@ -11,6 +11,8 @@ from dbca_memory.benchmark.llm_runner import (
     run_cached,
     sanitize_tag,
     set_max_concurrency,
+    downstream_workers,
+    concurrency_defaults,
     track_stage,
 )
 from dbca_memory.paths import DEST
@@ -92,7 +94,7 @@ def run_reader(
     base_url=None,
     api_key_env=None,
     reasoning_effort='low',
-    workers=8,
+    workers=None,
     max_llm_concurrency=None,
     prompt_template=None,
     dry_run=False,
@@ -101,8 +103,9 @@ def run_reader(
     extra_files=None,
     out_subdir='reader_v3',
 ):
-    if max_llm_concurrency:
-        set_max_concurrency(max_llm_concurrency)
+    if workers is None:
+        workers = downstream_workers(backend, 'reader')
+    set_max_concurrency(concurrency_defaults(backend)[2] if max_llm_concurrency is None else max_llm_concurrency)
     model = model or default_model(backend)
     index_dir = DEST / (index_name or (DEST / 'latest.txt').read_text(encoding='utf8').strip())
     items, available_modes = load_ablation_items(index_dir, native_file=native_file, extra_files=extra_files)
@@ -219,7 +222,7 @@ def main():
     parser.add_argument('--base-url', default=None)
     parser.add_argument('--api-key-env', default=None)
     parser.add_argument('--reasoning-effort', default='low')
-    parser.add_argument('--workers', type=int, default=8)
+    parser.add_argument('--workers', type=int)
     parser.add_argument('--max-llm-concurrency', type=int, default=None)
     parser.add_argument('--prompt-file', default=None, help='Optional custom single-question reader prompt file')
     parser.add_argument('--dry-run', action='store_true')

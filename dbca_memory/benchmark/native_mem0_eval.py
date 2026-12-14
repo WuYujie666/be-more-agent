@@ -32,6 +32,8 @@ from dbca_memory.benchmark.llm_runner import (
     check_quota,
     run_cached,
     sanitize_tag,
+    concurrency_defaults,
+    shared_client,
     set_max_concurrency,
     track_stage,
 )
@@ -144,7 +146,11 @@ def _open_case_store(case_dir, *, backend, url, mdl, key):
     from dbca_memory.retrieval.store import create_store
     if backend in ('agy', 'acp'):
         return create_store(case_dir)
-    return create_store(case_dir, url=url, model=mdl, key=key)
+    store = create_store(case_dir, url=url, model=mdl, key=key)
+    # Mem0 owns each user's DB. Only the HTTP client is shared between users.
+    store.llm.client.close()
+    store.llm.client = shared_client(url, key)
+    return store
 
 
 def _run_one_case(
@@ -320,7 +326,7 @@ def run_native_mem0(
     model=None,
     api_key_env=None,
     reasoning_effort='low',
-    workers=2,
+    workers=None,
     max_llm_concurrency=None,
     top_k=10,
     threshold=0.1,
@@ -328,8 +334,10 @@ def run_native_mem0(
     force_ingest=False,
     dry_run=False,
 ):
-    if max_llm_concurrency:
-        set_max_concurrency(max_llm_concurrency)
+    defaults = concurrency_defaults(backend)
+    if workers is None:
+        workers = defaults[1]
+    set_max_concurrency(defaults[2] if max_llm_concurrency is None else max_llm_concurrency)
     selected = _select_cases(cases, limit_per_kind)
     if backend in ('agy', 'acp'):
         url = backend + '-cli'
@@ -439,7 +447,7 @@ def main():
     parser.add_argument('--model', default=None)
     parser.add_argument('--api-key-env', default=None)
     parser.add_argument('--reasoning-effort', default='low')
-    parser.add_argument('--workers', type=int, default=2)
+    parser.add_argument('--workers', type=int)
     parser.add_argument('--max-llm-concurrency', type=int, default=None)
     parser.add_argument('--top-k', type=int, default=10)
     parser.add_argument('--threshold', type=float, default=0.1)

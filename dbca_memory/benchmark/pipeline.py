@@ -28,6 +28,7 @@ from dbca_memory.benchmark.llm_runner import (
     api_cache_id,
     default_judge_model,
     default_model,
+    concurrency_defaults,
     set_max_concurrency,
 )
 from dbca_memory.benchmark.mem0_judge import SHA as JUDGE_SCRIPT_SHA, judge_answers
@@ -94,8 +95,10 @@ def run_pipeline(
     judge_backend=None,
     judge_model=None,
     reasoning_effort='low',
-    workers=8,
-    max_llm_concurrency=8,
+    workers=None,
+    reader_workers=None,
+    judge_workers=None,
+    max_llm_concurrency=None,
     l3_policy='causal',
     top_k=10,
     pool_k=40,
@@ -107,7 +110,7 @@ def run_pipeline(
     modes=None,
     reader_prompt_file=None,
     with_native=False,
-    native_workers=2,
+    native_workers=None,
     with_raw_rag=False,
     raw_granularity='turn_pair',
 ):
@@ -119,6 +122,11 @@ def run_pipeline(
             f'Refusing to run incremental pipeline directly inside legacy directory {RUN!r}. '
             f'Use an isolated DBCA_RUN (e.g. {RUN}_causal).'
         )
+    extract_default, native_default, limit_default = concurrency_defaults(backend)
+    extract_workers = workers if workers is not None else extract_default
+    native_workers = native_workers if native_workers is not None else native_default
+    if max_llm_concurrency is None:
+        max_llm_concurrency = limit_default
     set_max_concurrency(max_llm_concurrency)
     OUT.mkdir(parents=True, exist_ok=True)
     DEST.mkdir(parents=True, exist_ok=True)
@@ -168,7 +176,7 @@ def run_pipeline(
     else:
         _, m1 = extract_online(
             cases=selected, backend=backend, model=ext_mdl,
-            reasoning_effort=reasoning_effort, workers=workers,
+            reasoning_effort=reasoning_effort, workers=extract_workers,
             max_llm_concurrency=max_llm_concurrency,
         )
         state['s1_fp'] = s1_fp
@@ -341,7 +349,7 @@ def run_pipeline(
             backend=backend,
             model=rdr_mdl,
             reasoning_effort=reasoning_effort,
-            workers=workers,
+            workers=reader_workers if reader_workers is not None else workers,
             max_llm_concurrency=max_llm_concurrency,
             prompt_template=rdr_tpl,
             native_file=native_file,
@@ -371,7 +379,7 @@ def run_pipeline(
             backend=jdg_backend,
             model=jdg_mdl,
             reasoning_effort=reasoning_effort,
-            workers=workers,
+            workers=judge_workers if judge_workers is not None else workers,
             max_llm_concurrency=max_llm_concurrency,
         )
         summary_md = summarize(ablation_dir, subdir=reader_subdir, judge_folder=judge_tag)
@@ -416,8 +424,10 @@ def main():
     parser.add_argument('--judge-backend', choices=('codex', 'agy', 'acp', 'gemini', 'openai'), default=None)
     parser.add_argument('--judge-model', default=None)
     parser.add_argument('--reasoning-effort', default='low')
-    parser.add_argument('--workers', type=int, default=8)
-    parser.add_argument('--max-llm-concurrency', type=int, default=8)
+    parser.add_argument('--workers', type=int)
+    parser.add_argument('--reader-workers', type=int, help='Override --workers for answering')
+    parser.add_argument('--judge-workers', type=int, help='Override --workers for grading')
+    parser.add_argument('--max-llm-concurrency', type=int)
     parser.add_argument('--l3-policy', choices=('causal', 'single_only', 'none'),
                         default='causal')
     parser.add_argument('--top-k', type=int, default=10)
@@ -430,7 +440,7 @@ def main():
     parser.add_argument('--modes', nargs='*', default=None)
     parser.add_argument('--reader-prompt-file', default=None)
     parser.add_argument('--with-native', action='store_true')
-    parser.add_argument('--native-workers', type=int, default=2)
+    parser.add_argument('--native-workers', type=int)
     parser.add_argument('--with-raw-rag', action='store_true')
     parser.add_argument('--raw-granularity', choices=('turn_pair', 'message'), default='turn_pair')
     args = parser.parse_args()
@@ -443,6 +453,8 @@ def main():
         judge_model=args.judge_model,
         reasoning_effort=args.reasoning_effort,
         workers=args.workers,
+        reader_workers=args.reader_workers,
+        judge_workers=args.judge_workers,
         max_llm_concurrency=args.max_llm_concurrency,
         l3_policy=args.l3_policy,
         top_k=args.top_k,

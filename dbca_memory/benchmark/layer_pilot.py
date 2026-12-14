@@ -10,6 +10,7 @@ from dbca_memory.benchmark.llm_runner import (
     format_stage_metrics,
     run_cached,
     sanitize_tag,
+    concurrency_defaults,
     set_max_concurrency,
     track_stage,
 )
@@ -129,7 +130,7 @@ def extract_online(
     base_url=None,
     api_key_env=None,
     reasoning_effort='low',
-    workers=8,
+    workers=None,
     max_llm_concurrency=None,
     out_dir=None,
     dry_run=False,
@@ -141,8 +142,10 @@ def extract_online(
             f'Refusing to overwrite legacy run directory {RUN!r}. '
             f'Set an isolated DBCA_RUN (e.g. {RUN}_causal) or pass --out-dir.'
         )
-    if max_llm_concurrency:
-        set_max_concurrency(max_llm_concurrency)
+    defaults = concurrency_defaults(backend)
+    if workers is None:
+        workers = defaults[0]
+    set_max_concurrency(defaults[2] if max_llm_concurrency is None else max_llm_concurrency)
     model = model or default_model(backend)
     selected = list(cases) if cases else list(CASES)
     dest = Path(out_dir) if out_dir else OUT
@@ -221,7 +224,7 @@ def main():
     parser.add_argument('--base-url', default=None)
     parser.add_argument('--api-key-env', default=None)
     parser.add_argument('--reasoning-effort', default='low')
-    parser.add_argument('--workers', type=int, default=8)
+    parser.add_argument('--workers', type=int)
     parser.add_argument('--max-llm-concurrency', type=int, default=None)
     parser.add_argument('--out-dir', default=None,
                         help='Output directory for {qid}.json & {qid}.claims.json (defaults to OUT)')

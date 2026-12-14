@@ -3,6 +3,7 @@ global concurrency limiting, exponential backoff retries, and stage-level teleme
 """
 from contextlib import contextmanager
 from concurrent.futures import Future
+import atexit
 import hashlib
 import json
 import os
@@ -69,6 +70,19 @@ _STATS = {
     'failures': 0,
     'llm_latency_sum_s': 0.0,
 }
+
+
+def concurrency_defaults(backend):
+    """Return extraction workers, native users and process-wide request limit."""
+    qwen = backend == 'openai' and os.environ.get('DBCA_QWEN') == '1'
+    workers, native = (32, 16) if qwen else (8, 2)
+    return workers, native, int(os.environ.get('DBCA_LLM_CONCURRENCY', workers))
+
+
+def downstream_workers(backend, stage):
+    if backend == 'openai' and os.environ.get('DBCA_QWEN') == '1':
+        return {'reader': 16, 'judge': 32}[stage]
+    return 8
 
 
 def set_max_concurrency(n):
@@ -508,15 +522,40 @@ def _resolve_openai_url_and_key(base_url=None, api_key_env=None):
     return url, api_key
 
 
-def _call_openai(prompt, *, model, schema, base_url=None, api_key_env=None, timeout=180):
+_CLIENT_LOCK = threading.Lock()
+_CLIENTS = {}
+
+
+def shared_client(url, api_key):
+    """One thread-safe SDK connection pool per endpoint and credential in this process."""
     from openai import OpenAI
+
+    identity = (url, api_key)
+    with _CLIENT_LOCK:
+        client = _CLIENTS.get(identity)
+        if client is None:
+            client = OpenAI(base_url=url, api_key=api_key, timeout=180, max_retries=0)
+            _CLIENTS[identity] = client
+        return client
+
+
+@atexit.register
+def _close_clients():
+    with _CLIENT_LOCK:
+        clients = list(_CLIENTS.values())
+        _CLIENTS.clear()
+    for client in clients:
+        client.close()
+
+
+def _call_openai(prompt, *, model, schema, base_url=None, api_key_env=None, timeout=180):
     url, api_key = _resolve_openai_url_and_key(base_url, api_key_env)
     if not api_key:
         raise _PermanentLLMError(
             'Missing API key. Set CLOUD_LLM_API_KEY / GEMINI_API_KEY / OPENAI_API_KEY in environment or .env'
         )
     full_prompt = _schema_prompt(prompt, schema)
-    client = OpenAI(base_url=url, api_key=api_key, timeout=timeout, max_retries=0)
+    client = shared_client(url, api_key)
     kwargs = {
         'model': model,
         'messages': [{'role': 'user', 'content': full_prompt}],
@@ -524,7 +563,7 @@ def _call_openai(prompt, *, model, schema, base_url=None, api_key_env=None, time
     }
     if schema is not None:
         kwargs['response_format'] = {'type': 'json_object'}
-    resp = client.chat.completions.create(**kwargs, **api_options())
+    resp = client.chat.completions.create(timeout=timeout, **kwargs, **api_options())
     usage = None
     if getattr(resp, 'usage', None) is not None:
         usage = {
