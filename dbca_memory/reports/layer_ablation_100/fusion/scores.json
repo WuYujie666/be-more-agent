@@ -1,0 +1,1602 @@
+[
+  {
+    "group": "fusion_4600",
+    "question_id": "01493427",
+    "label": true,
+    "key": "fusion_4600-01493427-b0189b7512dda6d1",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "0862e8bf",
+    "label": true,
+    "key": "fusion_4600-0862e8bf-cd6c2a7f7f64f9d9",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "09d032c9",
+    "label": false,
+    "key": "fusion_4600-09d032c9-0ba74157ad39fb87",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "0bc8ad92",
+    "label": true,
+    "key": "fusion_4600-0bc8ad92-b2cd40e6d7be2350",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "15745da0_abs",
+    "label": true,
+    "key": "fusion_4600-15745da0_abs-ba36b251bb7e8b6c",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "157a136e",
+    "label": false,
+    "key": "fusion_4600-157a136e-9ddaac0a7c1e558e",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "16c90bf4",
+    "label": true,
+    "key": "fusion_4600-16c90bf4-ae2ae79a10cb910b",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "195a1a1b",
+    "label": true,
+    "key": "fusion_4600-195a1a1b-ce7d5413b5f560e5",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "1a8a66a6",
+    "label": false,
+    "key": "fusion_4600-1a8a66a6-0e59653d719808b8",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "1c0ddc50",
+    "label": false,
+    "key": "fusion_4600-1c0ddc50-3b6eb9d5cc7f8e94",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "1d4da289",
+    "label": true,
+    "key": "fusion_4600-1d4da289-bd9a00cc80c2abf5",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "2133c1b5_abs",
+    "label": false,
+    "key": "fusion_4600-2133c1b5_abs-257c94408727f6c6",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "21436231",
+    "label": true,
+    "key": "fusion_4600-21436231-a54658eabe7a2547",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "26bdc477",
+    "label": true,
+    "key": "fusion_4600-26bdc477-53274c841d0dedc3",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "27016adc",
+    "label": true,
+    "key": "fusion_4600-27016adc-ac4a68b3de38b7d6",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "28bcfaac",
+    "label": true,
+    "key": "fusion_4600-28bcfaac-762a9f41d41783f5",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "2ebe6c92",
+    "label": true,
+    "key": "fusion_4600-2ebe6c92-9618f1bf2c28f4da",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "36b9f61e",
+    "label": false,
+    "key": "fusion_4600-36b9f61e-33183a8e5f00ccd7",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "37d43f65",
+    "label": true,
+    "key": "fusion_4600-37d43f65-67e51a670bc60cbc",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "3fe836c9",
+    "label": true,
+    "key": "fusion_4600-3fe836c9-f7531f406a1fd90e",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "42ec0761",
+    "label": true,
+    "key": "fusion_4600-42ec0761-a8dde05d18c73b6b",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "488d3006",
+    "label": true,
+    "key": "fusion_4600-488d3006-b5d3bb1fd1ef8b61",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "4b24c848",
+    "label": true,
+    "key": "fusion_4600-4b24c848-fede95da1fc89c89",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "4d6b87c8",
+    "label": true,
+    "key": "fusion_4600-4d6b87c8-afbf8d4472c09eb1",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "5025383b",
+    "label": false,
+    "key": "fusion_4600-5025383b-ee07caea6ecdae05",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "51a45a95",
+    "label": false,
+    "key": "fusion_4600-51a45a95-98a8c9752fe3440a",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "55241a1f",
+    "label": true,
+    "key": "fusion_4600-55241a1f-413168b7319629bb",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "5831f84d",
+    "label": true,
+    "key": "fusion_4600-5831f84d-18212226837784b1",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "58470ed2",
+    "label": true,
+    "key": "fusion_4600-58470ed2-7b5119551d7af1a4",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "5a7937c8",
+    "label": false,
+    "key": "fusion_4600-5a7937c8-20233fb9892a1cce",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "603deb26",
+    "label": true,
+    "key": "fusion_4600-603deb26-70271d88f08e8fb9",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "60bf93ed_abs",
+    "label": true,
+    "key": "fusion_4600-60bf93ed_abs-091eadf6631cffee",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "67e0d0f2",
+    "label": true,
+    "key": "fusion_4600-67e0d0f2-c992ced387328712",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "681a1674",
+    "label": false,
+    "key": "fusion_4600-681a1674-d5bb106e37c211f4",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "6aeb4375",
+    "label": true,
+    "key": "fusion_4600-6aeb4375-14d1d18ff1ca6215",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "6cb6f249",
+    "label": true,
+    "key": "fusion_4600-6cb6f249-529eb48ee357a243",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "7024f17c",
+    "label": false,
+    "key": "fusion_4600-7024f17c-db534ae6af0c3561",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "720133ac",
+    "label": true,
+    "key": "fusion_4600-720133ac-a3ea08ea63c722bb",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "75499fd8",
+    "label": true,
+    "key": "fusion_4600-75499fd8-eb00a53360f68e69",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "75832dbd",
+    "label": true,
+    "key": "fusion_4600-75832dbd-e03695849db69bdd",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "76d63226",
+    "label": true,
+    "key": "l2_budget-76d63226-da28f6ec61e5a477",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "778164c6",
+    "label": true,
+    "key": "fusion_4600-778164c6-cc796a95f269f90b",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "77eafa52",
+    "label": true,
+    "key": "fusion_4600-77eafa52-c27f39ce8e7f0b31",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "8464fc84",
+    "label": true,
+    "key": "l1_only-8464fc84-91ba707c0be3d914",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "86f00804",
+    "label": false,
+    "key": "fusion_4600-86f00804-3224d3e949519d1d",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "92a0aa75",
+    "label": false,
+    "key": "fusion_4600-92a0aa75-e6492f7eb952eae9",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "94f70d80",
+    "label": true,
+    "key": "fusion_4600-94f70d80-0454684251141946",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "95228167",
+    "label": true,
+    "key": "fusion_4600-95228167-7615f500327ed5eb",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "982b5123",
+    "label": false,
+    "key": "fusion_4600-982b5123-a484a053b9f81c91",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "9bbe84a2",
+    "label": true,
+    "key": "fusion_4600-9bbe84a2-32114c996c7766ee",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "9ee3ecd6",
+    "label": false,
+    "key": "fusion_4600-9ee3ecd6-bd5c96ec1f5d25eb",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "a06e4cfe",
+    "label": true,
+    "key": "fusion_4600-a06e4cfe-d9c01c43591b9a4a",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "a08a253f",
+    "label": false,
+    "key": "fusion_4600-a08a253f-60c7b263ef24839c",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "a3332713",
+    "label": false,
+    "key": "fusion_4600-a3332713-852bd25bdb720fbd",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "a4996e51",
+    "label": true,
+    "key": "fusion_4600-a4996e51-d89be492200db247",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "a96c20ee_abs",
+    "label": false,
+    "key": "l2_l3_l1-a96c20ee_abs-6b854524f6b391db",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "af082822",
+    "label": true,
+    "key": "fusion_4600-af082822-36cdfbda396ba79a",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "b0479f84",
+    "label": true,
+    "key": "fusion_4600-b0479f84-1eeddc2a21a5c5d3",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "b3c15d39",
+    "label": true,
+    "key": "fusion_4600-b3c15d39-053e3e23edabd9a2",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "bc149d6b",
+    "label": false,
+    "key": "fusion_4600-bc149d6b-2de6395520f864d4",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "c19f7a0b",
+    "label": true,
+    "key": "fusion_4600-c19f7a0b-183f6ec34ccde250",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "c6853660",
+    "label": true,
+    "key": "fusion_4600-c6853660-bc21bae0096cc9d7",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "c8f1aeed",
+    "label": true,
+    "key": "l1_only-c8f1aeed-1f5607ffd90cad2b",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "c960da58",
+    "label": true,
+    "key": "fusion_4600-c960da58-c6d846da5a46c431",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "cc539528",
+    "label": true,
+    "key": "l2_l1-cc539528-575b5309cd316606",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "ceb54acb",
+    "label": true,
+    "key": "l2_l3_l1-ceb54acb-9516a97582c77e62",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "cf22b7bf",
+    "label": true,
+    "key": "fusion_4600-cf22b7bf-95d115d074447a71",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "d52b4f67",
+    "label": true,
+    "key": "l2_only-d52b4f67-dda35aefe7fc55f7",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "d6062bb9",
+    "label": true,
+    "key": "fusion_4600-d6062bb9-c5c21a4012552d4a",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "dad224aa",
+    "label": true,
+    "key": "fusion_4600-dad224aa-5e0bff410aed41ed",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "dc439ea3",
+    "label": true,
+    "key": "fusion_4600-dc439ea3-4bf345951e419b52",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "e56a43b9",
+    "label": true,
+    "key": "fusion_4600-e56a43b9-00f5fe743d9fbd69",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "eac54add",
+    "label": false,
+    "key": "fusion_4600-eac54add-11031edbe497728a",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "ec81a493",
+    "label": false,
+    "key": "fusion_4600-ec81a493-c43ff171ce747374",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "eeda8a6d_abs",
+    "label": true,
+    "key": "fusion_4600-eeda8a6d_abs-0dded328cbcfde7c",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "ef9cf60a",
+    "label": false,
+    "key": "fusion_4600-ef9cf60a-cbefdd0723a758f8",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "f685340e",
+    "label": false,
+    "key": "fusion_4600-f685340e-99734375247f61fb",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_18c2b244",
+    "label": true,
+    "key": "fusion_4600-gpt4_18c2b244-f49f6d28a4486b09",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_1916e0ea",
+    "label": true,
+    "key": "fusion_4600-gpt4_1916e0ea-a267702af549bf65",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_2ba83207",
+    "label": false,
+    "key": "fusion_4600-gpt4_2ba83207-e1b88a529900a7c7",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_2f584639",
+    "label": true,
+    "key": "fusion_4600-gpt4_2f584639-8cf8086215af872e",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_4929293b",
+    "label": true,
+    "key": "fusion_4600-gpt4_4929293b-b764b6cb0d4941ae",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_4edbafa2",
+    "label": true,
+    "key": "fusion_4600-gpt4_4edbafa2-1ce11a59a637215d",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_5dcc0aab",
+    "label": true,
+    "key": "l2_l3-gpt4_5dcc0aab-177a23be705e0294",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_68e94287",
+    "label": true,
+    "key": "fusion_4600-gpt4_68e94287-6b9c2548622e1b5b",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_68e94288",
+    "label": true,
+    "key": "fusion_4600-gpt4_68e94288-44058ade5c0cc17b",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_74aed68e",
+    "label": true,
+    "key": "fusion_4600-gpt4_74aed68e-72fdfa79325a895a",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_7abb270c",
+    "label": false,
+    "key": "fusion_4600-gpt4_7abb270c-63b75150f5c96126",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_7de946e7",
+    "label": true,
+    "key": "fusion_4600-gpt4_7de946e7-81589626d1560710",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_7f6b06db",
+    "label": false,
+    "key": "fusion_4600-gpt4_7f6b06db-673be96ec068a7b8",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_8279ba02",
+    "label": true,
+    "key": "fusion_4600-gpt4_8279ba02-a67333dbd7142347",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_88806d6e",
+    "label": false,
+    "key": "fusion_4600-gpt4_88806d6e-17387c89d23eff2a",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_93159ced",
+    "label": true,
+    "key": "fusion_4600-gpt4_93159ced-d7d8dc41508aefd0",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_93f6379c",
+    "label": true,
+    "key": "fusion_4600-gpt4_93f6379c-58b2e9af76d72553",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_a2d1d1f6",
+    "label": true,
+    "key": "l2_l3-gpt4_a2d1d1f6-d38b32ff5430da3b",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_c27434e8_abs",
+    "label": true,
+    "key": "fusion_4600-gpt4_c27434e8_abs-fcabcbfb62b3f20f",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_d9af6064",
+    "label": true,
+    "key": "fusion_4600-gpt4_d9af6064-38299b7ab901532e",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_e05b82a6",
+    "label": false,
+    "key": "fusion_4600-gpt4_e05b82a6-f7f8ebf15f053347",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_e072b769",
+    "label": false,
+    "key": "fusion_4600-gpt4_e072b769-1bda4d3fff4c5a9a",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_4600",
+    "question_id": "gpt4_ec93e27f",
+    "label": true,
+    "key": "fusion_4600-gpt4_ec93e27f-76f1ffd3a4081a85",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "01493427",
+    "label": true,
+    "key": "fusion_full-01493427-e1b6c6f253c46748",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "0862e8bf",
+    "label": true,
+    "key": "fusion_4600-0862e8bf-cd6c2a7f7f64f9d9",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "09d032c9",
+    "label": false,
+    "key": "fusion_4600-09d032c9-0ba74157ad39fb87",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "0bc8ad92",
+    "label": true,
+    "key": "fusion_full-0bc8ad92-839e50911c2ecd74",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "15745da0_abs",
+    "label": true,
+    "key": "fusion_4600-15745da0_abs-ba36b251bb7e8b6c",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "157a136e",
+    "label": false,
+    "key": "fusion_4600-157a136e-9ddaac0a7c1e558e",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "16c90bf4",
+    "label": true,
+    "key": "fusion_4600-16c90bf4-ae2ae79a10cb910b",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "195a1a1b",
+    "label": true,
+    "key": "fusion_4600-195a1a1b-ce7d5413b5f560e5",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "1a8a66a6",
+    "label": false,
+    "key": "fusion_full-1a8a66a6-abf1241d30a07ed1",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "1c0ddc50",
+    "label": false,
+    "key": "fusion_4600-1c0ddc50-3b6eb9d5cc7f8e94",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "1d4da289",
+    "label": true,
+    "key": "fusion_4600-1d4da289-bd9a00cc80c2abf5",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "2133c1b5_abs",
+    "label": false,
+    "key": "fusion_4600-2133c1b5_abs-257c94408727f6c6",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "21436231",
+    "label": true,
+    "key": "fusion_4600-21436231-a54658eabe7a2547",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "26bdc477",
+    "label": true,
+    "key": "fusion_4600-26bdc477-53274c841d0dedc3",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "27016adc",
+    "label": true,
+    "key": "l2_l3_l1-27016adc-14bbbc0fd352aa78",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "28bcfaac",
+    "label": true,
+    "key": "fusion_full-28bcfaac-67c7aebe3d5a13e7",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "2ebe6c92",
+    "label": true,
+    "key": "fusion_4600-2ebe6c92-9618f1bf2c28f4da",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "36b9f61e",
+    "label": false,
+    "key": "fusion_full-36b9f61e-068c8d40f09e9f28",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "37d43f65",
+    "label": true,
+    "key": "fusion_full-37d43f65-81e8aa0bc0e4512c",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "3fe836c9",
+    "label": true,
+    "key": "l2_budget-3fe836c9-fb03936f90920996",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "42ec0761",
+    "label": true,
+    "key": "fusion_full-42ec0761-faa43e83df054507",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "488d3006",
+    "label": true,
+    "key": "fusion_4600-488d3006-b5d3bb1fd1ef8b61",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "4b24c848",
+    "label": true,
+    "key": "fusion_4600-4b24c848-fede95da1fc89c89",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "4d6b87c8",
+    "label": true,
+    "key": "fusion_4600-4d6b87c8-afbf8d4472c09eb1",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "5025383b",
+    "label": true,
+    "key": "fusion_full-5025383b-57b3152a68d378dd",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "51a45a95",
+    "label": false,
+    "key": "fusion_4600-51a45a95-98a8c9752fe3440a",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "55241a1f",
+    "label": true,
+    "key": "fusion_full-55241a1f-6b43edd05c0c3095",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "5831f84d",
+    "label": true,
+    "key": "fusion_full-5831f84d-7c82a41560e15300",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "58470ed2",
+    "label": true,
+    "key": "fusion_4600-58470ed2-7b5119551d7af1a4",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "5a7937c8",
+    "label": false,
+    "key": "fusion_full-5a7937c8-e7a4ac50b2405b6c",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "603deb26",
+    "label": true,
+    "key": "fusion_4600-603deb26-70271d88f08e8fb9",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "60bf93ed_abs",
+    "label": true,
+    "key": "fusion_4600-60bf93ed_abs-091eadf6631cffee",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "67e0d0f2",
+    "label": true,
+    "key": "fusion_full-67e0d0f2-3e5cef56fd071bfa",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "681a1674",
+    "label": true,
+    "key": "fusion_full-681a1674-646bca0572bd97aa",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "6aeb4375",
+    "label": true,
+    "key": "fusion_4600-6aeb4375-14d1d18ff1ca6215",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "6cb6f249",
+    "label": true,
+    "key": "fusion_full-6cb6f249-a07aa165de31b908",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "7024f17c",
+    "label": false,
+    "key": "fusion_4600-7024f17c-db534ae6af0c3561",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "720133ac",
+    "label": true,
+    "key": "fusion_4600-720133ac-a3ea08ea63c722bb",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "75499fd8",
+    "label": true,
+    "key": "fusion_4600-75499fd8-eb00a53360f68e69",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "75832dbd",
+    "label": true,
+    "key": "fusion_4600-75832dbd-e03695849db69bdd",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "76d63226",
+    "label": true,
+    "key": "l2_budget-76d63226-da28f6ec61e5a477",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "778164c6",
+    "label": true,
+    "key": "fusion_4600-778164c6-cc796a95f269f90b",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "77eafa52",
+    "label": true,
+    "key": "fusion_4600-77eafa52-c27f39ce8e7f0b31",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "8464fc84",
+    "label": true,
+    "key": "l1_only-8464fc84-91ba707c0be3d914",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "86f00804",
+    "label": false,
+    "key": "fusion_full-86f00804-79d9e6a62610236b",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "92a0aa75",
+    "label": false,
+    "key": "fusion_4600-92a0aa75-e6492f7eb952eae9",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "94f70d80",
+    "label": true,
+    "key": "fusion_full-94f70d80-422d346bcb5938b7",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "95228167",
+    "label": true,
+    "key": "fusion_4600-95228167-7615f500327ed5eb",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "982b5123",
+    "label": false,
+    "key": "fusion_full-982b5123-ca533a6a8e872371",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "9bbe84a2",
+    "label": true,
+    "key": "l2_only-9bbe84a2-2cbe2c5da2382250",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "9ee3ecd6",
+    "label": false,
+    "key": "fusion_4600-9ee3ecd6-bd5c96ec1f5d25eb",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "a06e4cfe",
+    "label": true,
+    "key": "fusion_full-a06e4cfe-b43d80538199023c",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "a08a253f",
+    "label": false,
+    "key": "fusion_full-a08a253f-e539331746bdbea7",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "a3332713",
+    "label": false,
+    "key": "fusion_4600-a3332713-852bd25bdb720fbd",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "a4996e51",
+    "label": true,
+    "key": "fusion_full-a4996e51-8bb4e5efbefc2b92",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "a96c20ee_abs",
+    "label": false,
+    "key": "l2_l3_l1-a96c20ee_abs-6b854524f6b391db",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "af082822",
+    "label": true,
+    "key": "fusion_4600-af082822-36cdfbda396ba79a",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "b0479f84",
+    "label": true,
+    "key": "fusion_4600-b0479f84-1eeddc2a21a5c5d3",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "b3c15d39",
+    "label": true,
+    "key": "fusion_4600-b3c15d39-053e3e23edabd9a2",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "bc149d6b",
+    "label": false,
+    "key": "fusion_4600-bc149d6b-2de6395520f864d4",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "c19f7a0b",
+    "label": true,
+    "key": "fusion_4600-c19f7a0b-183f6ec34ccde250",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "c6853660",
+    "label": true,
+    "key": "fusion_full-c6853660-ca63d23085eb0eea",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "c8f1aeed",
+    "label": true,
+    "key": "l1_only-c8f1aeed-1f5607ffd90cad2b",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "c960da58",
+    "label": true,
+    "key": "fusion_full-c960da58-6e8c270bdf08e039",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "cc539528",
+    "label": true,
+    "key": "l2_l1-cc539528-575b5309cd316606",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "ceb54acb",
+    "label": true,
+    "key": "l2_l3_l1-ceb54acb-9516a97582c77e62",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "cf22b7bf",
+    "label": true,
+    "key": "fusion_full-cf22b7bf-94ef40a15d4205a9",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "d52b4f67",
+    "label": true,
+    "key": "fusion_full-d52b4f67-4c38159c8306da1d",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "d6062bb9",
+    "label": true,
+    "key": "fusion_full-d6062bb9-eb3693ad77d246f6",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "dad224aa",
+    "label": true,
+    "key": "fusion_4600-dad224aa-5e0bff410aed41ed",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "dc439ea3",
+    "label": true,
+    "key": "fusion_4600-dc439ea3-4bf345951e419b52",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "e56a43b9",
+    "label": true,
+    "key": "fusion_full-e56a43b9-f685867b6e0c733b",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "eac54add",
+    "label": false,
+    "key": "fusion_full-eac54add-1dc8fd4de1121449",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "ec81a493",
+    "label": false,
+    "key": "fusion_4600-ec81a493-c43ff171ce747374",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "eeda8a6d_abs",
+    "label": false,
+    "key": "fusion_full-eeda8a6d_abs-4a2bcc8b786a2fec",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "ef9cf60a",
+    "label": true,
+    "key": "fusion_full-ef9cf60a-2cce79ab557e5af6",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "f685340e",
+    "label": false,
+    "key": "fusion_4600-f685340e-99734375247f61fb",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_18c2b244",
+    "label": true,
+    "key": "fusion_full-gpt4_18c2b244-5c980cf4c2347472",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_1916e0ea",
+    "label": true,
+    "key": "fusion_4600-gpt4_1916e0ea-a267702af549bf65",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_2ba83207",
+    "label": false,
+    "key": "fusion_4600-gpt4_2ba83207-e1b88a529900a7c7",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_2f584639",
+    "label": true,
+    "key": "fusion_full-gpt4_2f584639-cad4bfeba33e7544",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_4929293b",
+    "label": true,
+    "key": "fusion_4600-gpt4_4929293b-b764b6cb0d4941ae",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_4edbafa2",
+    "label": true,
+    "key": "fusion_4600-gpt4_4edbafa2-1ce11a59a637215d",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_5dcc0aab",
+    "label": true,
+    "key": "l2_l3-gpt4_5dcc0aab-177a23be705e0294",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_68e94287",
+    "label": true,
+    "key": "fusion_full-gpt4_68e94287-ef40f9b49c9900ab",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_68e94288",
+    "label": true,
+    "key": "fusion_full-gpt4_68e94288-fef471285defafea",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_74aed68e",
+    "label": true,
+    "key": "fusion_full-gpt4_74aed68e-0ed59dc0a24cf745",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_7abb270c",
+    "label": false,
+    "key": "fusion_full-gpt4_7abb270c-7e5e4808e8cbaabd",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_7de946e7",
+    "label": true,
+    "key": "fusion_full-gpt4_7de946e7-c32d33de80119373",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_7f6b06db",
+    "label": false,
+    "key": "fusion_4600-gpt4_7f6b06db-673be96ec068a7b8",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_8279ba02",
+    "label": true,
+    "key": "fusion_full-gpt4_8279ba02-9675ed0a2e6b7704",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_88806d6e",
+    "label": false,
+    "key": "fusion_full-gpt4_88806d6e-6de001e764762f8c",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_93159ced",
+    "label": true,
+    "key": "fusion_4600-gpt4_93159ced-d7d8dc41508aefd0",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_93f6379c",
+    "label": true,
+    "key": "fusion_full-gpt4_93f6379c-74f14f95c8c23dbe",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_a2d1d1f6",
+    "label": true,
+    "key": "l2_l3-gpt4_a2d1d1f6-d38b32ff5430da3b",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_c27434e8_abs",
+    "label": false,
+    "key": "fusion_full-gpt4_c27434e8_abs-50197bd1b6b311e0",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_d9af6064",
+    "label": true,
+    "key": "fusion_full-gpt4_d9af6064-3a0fe3b5f594ee30",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_e05b82a6",
+    "label": false,
+    "key": "fusion_4600-gpt4_e05b82a6-f7f8ebf15f053347",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_e072b769",
+    "label": false,
+    "key": "fusion_full-gpt4_e072b769-ca6a8a0dc3031d69",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "fusion_full",
+    "question_id": "gpt4_ec93e27f",
+    "label": true,
+    "key": "fusion_4600-gpt4_ec93e27f-76f1ffd3a4081a85",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  }
+]

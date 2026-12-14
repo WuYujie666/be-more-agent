@@ -1,0 +1,21 @@
+{
+  "stage": "judge",
+  "unresolved": [],
+  "retry_jobs": 0,
+  "wall_s": 5.194,
+  "max_concurrency": 32,
+  "total_requests": 200,
+  "cache_hits": 67,
+  "global_cache_hits": 67,
+  "local_cache_hits": 0,
+  "inflight_dedup_hits": 0,
+  "actual_llm_calls": 133,
+  "attempts": 133,
+  "retries": 0,
+  "failures": 0,
+  "cache_hit_rate": 0.335,
+  "failure_rate": 0.0,
+  "effective_req_per_s": 38.504,
+  "actual_calls_per_s": 25.605,
+  "avg_llm_latency_s": 0.572
+}
