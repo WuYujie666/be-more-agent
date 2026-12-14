@@ -37,6 +37,34 @@ class SharedControls(unittest.TestCase):
             with ll.track_stage('resume'), patch.object(ll, fn, return_value=('ok', None)):
                 self.assertFalse(ll.run_cached('0', backend=backend)['cached'])
 
+    def test_stage_retries_only_failures_and_preserves_order(self):
+        seen = []
+
+        def run(i):
+            seen.append(i)
+            if i == 2 or (i == 0 and seen.count(i) == 1):
+                raise ll.ItemFailure('private text')
+            return i
+
+        with ll.track_stage('answers') as report:
+            rows = ll.run_stage_jobs(run, [0, 1, 2, 3], 1, report, self.tmp, lambda i: dict(qid=i))
+        self.assertEqual(rows, [0, 1, 3])
+        self.assertEqual(seen, [0, 1, 2, 3, 0, 2])
+        self.assertEqual(report['retry_jobs'], 2)
+        self.assertEqual([x['qid'] for x in report['unresolved']], [2])
+        self.assertNotIn('private text', (self.tmp / 'answers_failures.json').read_text())
+
+    def test_stage_stops_on_global_errors(self):
+        self.addCleanup(ll._STAGE_STOP.clear)
+        auth = RuntimeError('authentication')
+        auth.status_code = 401
+        for exc in (auth, ll.QuotaExhausted(), FileNotFoundError()):
+            with ll.track_stage('native') as report, self.assertRaises(type(exc)):
+                ll.run_stage_jobs(Mock(side_effect=exc), [1], 1, report, self.tmp, str)
+        with ll.track_stage('native') as report, self.assertRaisesRegex(RuntimeError, '10 consecutive'):
+            ll.run_stage_jobs(Mock(side_effect=ll.ItemFailure()), range(12), 1, report,
+                              self.tmp, lambda i: dict(qid=i))
+
     def test_short_rate_limit_retries(self):
         with patch.object(ll, '_call_agy', side_effect=[
                 RuntimeError('429 quota exhausted per minute'), ('ok', None)]), \
@@ -94,6 +122,28 @@ class SharedControls(unittest.TestCase):
                 ll._call_openai('q', model='test', schema=None, timeout=timeout)
         calls = client.chat.completions.create.call_args_list
         self.assertEqual([c.kwargs['timeout'] for c in calls], [180, 150])
+
+    def test_qwen_schema_and_resume(self):
+        client = Mock()
+        response = client.chat.completions.create.return_value
+        response.usage = None
+        response.choices = [Mock(message=Mock(content='{"memories":[]}'))]
+        with patch.dict(os.environ, DBCA_QWEN='1'), patch.object(ll, 'shared_client', return_value=client), \
+                patch.object(ll, '_resolve_openai_url_and_key', return_value=('host', 'a')):
+            options = dict(backend='openai', model='qwen3.7-flash', schema=SINGLE_SESSION_SCHEMA,
+                           cache_dir=self.tmp, prefix='s000')
+            with patch.object(ll, '_strict_qwen_schema', return_value=False):
+                old = ll.run_cached('test', **options)
+            self.assertEqual(ll.run_cached('test', **options)['cache_source'], 'local_json_object')
+            fresh = ll.run_cached('test', **dict(options, cache_dir=self.tmp / 'new'))
+            self.assertNotEqual(old['cache_hash'], fresh['cache_hash'])
+            self.assertEqual(client.chat.completions.create.call_count, 2)
+            request = client.chat.completions.create.call_args.kwargs
+            self.assertEqual(request['response_format'], {
+                'type': 'json_schema', 'json_schema': {
+                    'name': 'memory_extraction', 'strict': True, 'schema': SINGLE_SESSION_SCHEMA}})
+            self.assertEqual(request['temperature'], 0)
+            self.assertFalse(request['extra_body']['enable_thinking'])
 
     def test_endpoint_isolation(self):
         with patch.object(ll, '_call_openai', return_value=('ok', None)) as call:
@@ -159,6 +209,17 @@ class SharedControls(unittest.TestCase):
             opts['top_k'] = 2
             self.assertTrue(run('A')['reused_persisted_db'])
             self.assertEqual(store.add.call_count, 10)
+            def wrapped(*a, **kw):
+                try:
+                    store.llm.generate_response([dict(content='malformed')])
+                except Exception as exc:
+                    raise RuntimeError('Mem0 wrapper') from exc
+            with patch.object(store.add, 'side_effect', wrapped), patch.object(
+                    native, 'run_cached', side_effect=ll.ItemFailure('invalid memory')):
+                with self.assertRaises(ll.ItemFailure) as failure:
+                    run('wrapped')
+                self.assertEqual(failure.exception.session_ordinal, 0)
+                self.assertEqual(len(list(self.tmp.rglob('ingest_done.json'))), 1)
             def broken(folder, **kw):
                 s = open_db(folder)
                 s.llm.generate_response.side_effect = RuntimeError('insufficient_quota')
@@ -167,4 +228,4 @@ class SharedControls(unittest.TestCase):
                 with self.assertRaises(ll.QuotaExhausted):
                     run('B')
             self.assertEqual(len(list(self.tmp.rglob('ingest_done.json'))), 1)
-            self.assertEqual(store.add.call_count, 11)
+            self.assertEqual(store.add.call_count, 12)

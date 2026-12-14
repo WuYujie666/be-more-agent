@@ -1,11 +1,11 @@
 """Extract L2 episodes and L3 candidates together, in isolated per-session requests."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import sqlite3
 
 from dbca_memory.benchmark.llm_runner import (
+    run_stage_jobs,
     default_model,
     format_stage_metrics,
     run_cached,
@@ -183,8 +183,8 @@ def extract_online(
         return k, ordinal, l2_lines, l3_records, rec
 
     with track_stage('extract_l2_l3') as stage_stats:
-        with ThreadPoolExecutor(max_workers=1 if dry_run else workers) as pool:
-            results = list(pool.map(_exec, jobs))
+        results = run_stage_jobs(_exec, jobs, workers, stage_stats, dest,
+                                 lambda j: dict(qid=j[0], session=j[1]), dry_run=dry_run)
 
     if dry_run:
         cached_n = sum(1 for *_, r in results if r['cached'])
@@ -204,7 +204,10 @@ def extract_online(
         if l3_records:
             grouped_l3[k][str(ordinal)] = l3_records
 
+    incomplete = {item['qid'] for item in stage_stats['unresolved']}
     for k in selected:
+        if k in incomplete:
+            continue
         (dest / f'{k}.json').write_text(dump(grouped_l2[k]), encoding='utf8')
         (dest / f'{k}.claims.json').write_text(dump(grouped_l3[k]), encoding='utf8')
         n_l2 = sum(len(v) for v in grouped_l2[k].values())

@@ -1,6 +1,6 @@
 # DBCA｜电脑端分层记忆库
 
-[汇报提纲与实测数据](reports/brief.md) · [六表建库 SQL](database/mem0_layers.sql) · [实验入口](benchmark/pipeline.py)
+[100 题对照分析](reports/longmemeval100.md) · [汇报提纲与实测数据](reports/brief.md) · [六表建库 SQL](database/mem0_layers.sql) · [实验入口](benchmark/pipeline.py)
 
 研究问题是，在检索到相同情景记忆时，补充当前事实和原始对话能否改善回答？数据库如何同时保留旧状态、标记当前值并追溯证据？
 
@@ -96,6 +96,12 @@ python -m dbca_memory.benchmark.pipeline --backend openai --cases 830ce83f --wit
 ## 结果与增量重跑
 
 `shared_mem0` 沿用历史目录名。SQLite 索引与旧 Qdrant 索引分开缓存，迁移不需要删除旧运行。新流程首次运行会重新建索引，变化的上下文可能触发新的回答和评分。
+
+加 `--scores-only` 可照常调用裁判，保留 `judge_*/scores.json` 中的逐题判定，跳过准确率汇总和 `summary.md`、`metrics.json` 生成。用 `pipeline_report.json` 的 `missing_by_mode` 查看每组缺少的题号，`complete` 表示逐题判定是否齐全。
+
+提取、Mem0 写入、答题和评分阶段会在常规请求重试后继续处理其他任务，阶段末再重试一次失败项。各阶段目录的 `*_failures.json` 记录失败历史和仍未解决的任务。SQLite 提取缺段时排除对应题目，Mem0 按用户重试并保留会话顺序。缺失结果不填充为错误答案。鉴权或余额异常、连续 10 个任务失败及程序内部异常会停止运行，修复后用相同参数续跑。
+
+千问 3.7/3.8 Flash 提取使用原生严格 JSON Schema。同一运行目录中以前以 JSON Object 生成且通过校验的会话可继续使用，新生成的严格模式结果使用独立缓存键。
 
 在 `runtime/longmemeval/<运行名>/` 下查看 `pipeline_state.json`。成功后 `shared_mem0/latest_ablation.txt` 指向最近的分层实验目录，其中包含关系库、检索快照和模型输入。进入对应的 `reader_*/` 查看 `summary.md`、`metrics.json` 和 `pipeline_report.json`。性能脚本默认读取最近的分层目录并写入 `db_perf_report.json`。
 

@@ -1,7 +1,6 @@
 """Score independent per-question answers with official LongMemEval judge templates."""
 import argparse
 import ast
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
@@ -10,6 +9,7 @@ from urllib.request import urlopen
 
 from dbca_memory.benchmark.layer_pilot import OUT, ROOT
 from dbca_memory.benchmark.llm_runner import (
+    run_stage_jobs,
     default_judge_model,
     format_stage_metrics,
     run_cached,
@@ -150,8 +150,8 @@ def judge_answers(
                     backend=backend, model=model)
 
     with track_stage('judge') as stage_stats:
-        with ThreadPoolExecutor(max_workers=1 if dry_run else workers) as pool:
-            rows = list(pool.map(_exec, jobs))
+        rows = run_stage_jobs(_exec, jobs, workers, stage_stats, folder,
+                              lambda j: dict(mode=j[0], qid=j[1]), dry_run=dry_run)
 
     if dry_run:
         cached_n = sum(1 for r in rows if r['cached'])
@@ -161,12 +161,7 @@ def judge_answers(
     print(format_stage_metrics(stage_stats), flush=True)
     (folder / 'scores.json').write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding='utf8')
     (folder / 'judge_metrics.json').write_text(json.dumps(stage_stats, ensure_ascii=False, indent=2), encoding='utf8')
-    print(f'\nJudge summary ({backend}/{model}) -> {folder / "scores.json"}:')
-    for mode in selected_modes:
-        mode_rows = [r for r in rows if r['group'] == mode]
-        if mode_rows:
-            correct = sum(r['label'] for r in mode_rows)
-            print(f'  {mode:16s}: {correct}/{len(mode_rows)} ({100.0 * correct / len(mode_rows):.1f}%)')
+    print(f"Saved individual verdicts to {folder / 'scores.json'}")
     return folder, stage_stats
 
 

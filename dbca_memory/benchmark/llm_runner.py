@@ -2,7 +2,8 @@
 global concurrency limiting, exponential backoff retries, and stage-level telemetry.
 """
 from contextlib import contextmanager
-from concurrent.futures import Future
+from concurrent.futures import Future, ThreadPoolExecutor
+from queue import SimpleQueue
 import atexit
 import hashlib
 import json
@@ -21,6 +22,7 @@ DEFAULT_GLOBAL_CACHE = REPO_ROOT / 'runtime' / 'longmemeval' / '_llm_cache'
 _INFLIGHT_LOCK = threading.Lock()
 _INFLIGHT = {}  # full_hash -> Future shared by concurrent callers
 _QUOTA_STOP = threading.Event()
+_STAGE_STOP = threading.Event()
 
 
 class QuotaExhausted(RuntimeError):
@@ -44,6 +46,8 @@ def is_exhausted(exc):
 
 
 def check_quota():
+    if _STAGE_STOP.is_set():
+        raise RuntimeError('Stage stopped after a global failure')
     if _QUOTA_STOP.is_set():
         raise QuotaExhausted('Quota exhausted. Completed responses are cached. Resume after reset.')
 
@@ -131,6 +135,7 @@ def snapshot_stats():
 def track_stage(stage_name):
     """Capture wall time, LLM calls, cache hit rate, failure rate, and throughput for a stage."""
     _QUOTA_STOP.clear()
+    _STAGE_STOP.clear()
     before = snapshot_stats()
     t0 = time.perf_counter()
     report = {'stage': stage_name}
@@ -296,6 +301,87 @@ def _atomic_write_json(path, data):
     finally:
         if tmp.exists():
             tmp.unlink(missing_ok=True)
+
+
+class ItemFailure(ValueError):
+    """A malformed answer that cannot be used as a successful result."""
+
+
+def run_stage_jobs(fn, jobs, workers, report, folder, describe, *, dry_run=False):
+    """Retry isolated provider failures once at stage end, preserving input order."""
+    if dry_run:
+        return [fn(job) for job in jobs]
+    pending = list(range(len(jobs)))
+    results = {}
+    failed = {}
+    path = Path(folder) / (report['stage'] + '_failures.json')
+    history = []
+
+    def save():
+        report['unresolved'] = list(failed.values())
+        _atomic_write_json(path, {'history': history, 'unresolved': report['unresolved']})
+
+    def execute(i):
+        check_quota()
+        return fn(jobs[i])
+
+    streak = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for attempt in (1, 2):
+            indices = iter(pending)
+            completed = SimpleQueue()
+            futures = {}
+
+            def submit_next():
+                i = next(indices, None)
+                if i is not None:
+                    future = pool.submit(execute, i)
+                    futures[future] = i
+                    future.add_done_callback(completed.put)
+
+            for _ in range(min(workers, len(pending))):
+                submit_next()
+            try:
+                while futures:
+                    future = completed.get()
+                    i = futures.pop(future)
+                    try:
+                        results[i] = future.result()
+                    except Exception as exc:
+                        status = getattr(exc, 'status_code', None)
+                        code = getattr(exc, 'code', None)
+                        if (is_exhausted(exc) or status in (401, 402, 403)
+                                or isinstance(exc, _PermanentLLMError)):
+                            raise
+                        if not (isinstance(exc, (ItemFailure, _SchemaMismatch, json.JSONDecodeError))
+                                or _is_transient_error(exc) or status in (400, 408, 413, 422, 429)):
+                            raise
+                        info = dict(describe(jobs[i]), attempt=attempt, error=type(exc).__name__,
+                                    status=status, code=str(code)[:80] if code else None)
+                        if hasattr(exc, 'session_ordinal'):
+                            info['session'] = exc.session_ordinal
+                        history.append(info)
+                        failed[i] = info
+                        save()
+                        print(f"[{report['stage']}] failed {info}", flush=True)
+                        streak += 1
+                        if streak >= 10:
+                            raise RuntimeError('10 consecutive job failures; see ' + str(path)) from exc
+                    else:
+                        streak = 0
+                        failed.pop(i, None)
+                    submit_next()
+            except BaseException:
+                _STAGE_STOP.set()
+                for future in futures:
+                    future.cancel()
+                raise
+            pending = sorted(failed)
+            if not pending:
+                break
+    save()
+    report['retry_jobs'] = sum(entry['attempt'] == 1 for entry in history)
+    return [results[i] for i in sorted(results)]
 
 
 def compute_cache_hash(
@@ -548,20 +634,31 @@ def _close_clients():
         client.close()
 
 
+def _strict_qwen_schema(model, schema):
+    return (schema is not None and bool(api_options())
+            and model.startswith(('qwen3.7-flash', 'qwen3.8-flash')))
+
+
 def _call_openai(prompt, *, model, schema, base_url=None, api_key_env=None, timeout=180):
     url, api_key = _resolve_openai_url_and_key(base_url, api_key_env)
     if not api_key:
         raise _PermanentLLMError(
             'Missing API key. Set CLOUD_LLM_API_KEY / GEMINI_API_KEY / OPENAI_API_KEY in environment or .env'
         )
-    full_prompt = _schema_prompt(prompt, schema)
+    strict = _strict_qwen_schema(model, schema)
+    full_prompt = prompt if strict else _schema_prompt(prompt, schema)
     client = shared_client(url, api_key)
     kwargs = {
         'model': model,
         'messages': [{'role': 'user', 'content': full_prompt}],
         'temperature': 0.0,
     }
-    if schema is not None:
+    if strict:
+        kwargs['response_format'] = {
+            'type': 'json_schema',
+            'json_schema': {'name': 'memory_extraction', 'strict': True, 'schema': schema},
+        }
+    elif schema is not None:
         kwargs['response_format'] = {'type': 'json_object'}
     resp = client.chat.completions.create(timeout=timeout, **kwargs, **api_options())
     usage = None
@@ -623,6 +720,16 @@ def run_cached(
         schema=schema,
         base_url=api_cache_id(resolved_url),
     )
+    strict = backend == 'openai' and _strict_qwen_schema(model, schema)
+    if strict:
+        # Resume validated local JSON-mode receipts without sharing them as strict results.
+        if cache_dir and not force:
+            old_path = Path(cache_dir) / f'{prefix + "-" if prefix else ""}{full_hash[:16]}.json'
+            old = _try_read_valid_cache(old_path, schema, validate)
+            if old and old.get('cache_hash') == full_hash:
+                _bump('local_cache_hits')
+                return dict(old, cached=True, cache_source='local_json_object')
+        full_hash = hashlib.sha256(f'json_schema:strict:{full_hash}'.encode()).hexdigest()
     short16 = full_hash[:16]
     stem = f'{prefix}-{short16}' if prefix else short16
 
@@ -740,7 +847,7 @@ def run_cached(
                     elapsed = round(time.perf_counter() - t0, 3)
 
                 if not (text or '').strip():
-                    raise ValueError('Empty LLM response text')
+                    raise ItemFailure('Empty LLM response text')
                 parsed = _extract_json(text) if schema is not None else None
                 record = {
                     'text': text,
@@ -754,12 +861,14 @@ def run_cached(
                     'model': model,
                     'reasoning_effort': reasoning_effort,
                 }
+                if strict:
+                    record['response_format'] = 'json_schema_strict'
                 if usage:
                     record['usage'] = usage
                 if not _validate_record_payload(record, schema, validate):
                     if backend == 'openai' and schema and api_options():
                         raise _SchemaMismatch(f'Invalid Qwen schema for {stem}')
-                    raise ValueError(f'LLM output failed validation for {stem}')
+                    raise ItemFailure(f'LLM output failed validation for {stem}')
 
                 _bump('actual_llm_calls')
                 _bump('llm_latency_sum_s', elapsed)

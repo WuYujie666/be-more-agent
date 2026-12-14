@@ -19,7 +19,10 @@ def load_causal_claims(db, user):
     modes = {}
     skipped = 0
     total = 0
-    for ordinal_str, records in raw_by_session.items():
+    # Resolve cardinality using the first observation, even for out-of-order sessions.
+    for (ordinal,) in db.execute('SELECT ordinal FROM sessions WHERE user_id=? ORDER BY observed_at,ordinal', (user,)):
+        ordinal_str = str(ordinal)
+        records = raw_by_session.get(ordinal_str, [])
         for rec in records:
             key = (str(ordinal_str), rec['subject'], rec['attribute'], rec['body'])
             eids = by_key.get(key)

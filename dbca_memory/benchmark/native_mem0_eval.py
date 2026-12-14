@@ -7,7 +7,6 @@ Decouples:
      persisted Native Mem0 DB and runs `store.search(top_k, threshold)` with ZERO LLM calls.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -22,6 +21,7 @@ from unittest.mock import patch
 from dbca_memory.benchmark.inputs import native_search_key
 from dbca_memory.benchmark.layer_pilot import CASES, OUT, ROOT, dump, history
 from dbca_memory.benchmark.llm_runner import (
+    run_stage_jobs,
     _extract_json,
     default_model,
     format_stage_metrics,
@@ -238,6 +238,14 @@ def _run_one_case(
                     if failures:
                         raise failures[0]
                     add_events += len(res.get('results', []))
+                except Exception as exc:
+                    # Mem0 versions can either swallow the provider error or wrap it
+                    # in LLMError. Classify the original error in both cases.
+                    if failures and failures[0] is not exc:
+                        failures[0].session_ordinal = ordinal
+                        raise failures[0] from None
+                    exc.session_ordinal = ordinal
+                    raise
                 finally:
                     _THREAD_STATE.session_date = None
                 session_latencies.append((time.perf_counter() - t0) * 1000.0)
@@ -356,7 +364,8 @@ def run_native_mem0(
         kind, asked, question = gold_db.execute(
             'SELECT kind, asked, question FROM cases WHERE qid=?', (qid,)
         ).fetchone()
-        sess_list = list(history(sessions_db, qid))
+        # LongMemEval ordinals identify evidence but can be out of time order.
+        sess_list = sorted(history(sessions_db, qid), key=lambda s: (s[1][:10], s[1][-5:], s[0]))
         total_sessions += len(sess_list)
         total_turns += sum(len(turns) for _, _, turns in sess_list)
         plan.append((qid, kind, asked, question, sess_list))
@@ -405,8 +414,8 @@ def run_native_mem0(
                     reasoning_effort=reasoning_effort, force_ingest=force_ingest,
                 )
 
-            with ThreadPoolExecutor(max_workers=workers) as pool:
-                items = list(pool.map(run_case, plan))
+            items = run_stage_jobs(run_case, plan, workers, stage_stats, target_dir,
+                                   lambda j: dict(qid=j[0]))
 
     print(format_stage_metrics(stage_stats), flush=True)
     search_fp = native_search_key(selected, top_k, threshold, limit, reasoning_effort,

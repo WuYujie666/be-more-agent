@@ -37,4 +37,4 @@ def questions(cases, *, references=False):
 
 def native_search_key(cases, top_k, threshold, limit, effort, endpoint):
     return digest([histories(cases), questions(cases), top_k, threshold, limit,
-                   effort, endpoint, 'pc-store-v3'])[:16]
+                   effort, endpoint, 'pc-store-v4-observed-order'])[:16]

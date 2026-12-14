@@ -113,6 +113,7 @@ def run_pipeline(
     native_workers=None,
     with_raw_rag=False,
     raw_granularity='turn_pair',
+    scores_only=False,
 ):
     backend = backend or ('openai' if os.environ.get('DBCA_QWEN') == '1' else 'agy')
     if with_native and backend not in ('agy', 'acp', 'openai'):
@@ -139,6 +140,7 @@ def run_pipeline(
     pool_thr = threshold if pool_threshold is None else pool_threshold
     rdr_tpl = Path(reader_prompt_file).read_text(encoding='utf8') if reader_prompt_file else SINGLE_QUESTION_PROMPT
 
+    requested = selected.copy()
     source_fp = histories(selected)
     question_fp = questions(selected)
     endpoint = api_cache_id(_resolve_openai_url_and_key(None, None)[0]) if backend == 'openai' else ''
@@ -179,8 +181,18 @@ def run_pipeline(
             reasoning_effort=reasoning_effort, workers=extract_workers,
             max_llm_concurrency=max_llm_concurrency,
         )
-        state['s1_fp'] = s1_fp
-        state['s1_outputs'] = _files_sha(l2_files + l3_files)
+        incomplete = {entry['qid'] for entry in m1.get('unresolved', [])}
+        if incomplete:
+            state.pop('s1_fp', None)
+            selected = [q for q in selected if q not in incomplete]
+            if not selected:
+                raise RuntimeError('No complete histories. See extract_l2_l3_failures.json')
+            source_fp = histories(selected)
+            l2_files = [OUT / f'{q}.json' for q in selected]
+            l3_files = [OUT / f'{q}.claims.json' for q in selected]
+        else:
+            state['s1_fp'] = s1_fp
+            state['s1_outputs'] = _files_sha(l2_files + l3_files)
         _atomic_write_json(state_path, state)
         _record('1_extract_l2_l3', 'EXECUTED', time.perf_counter() - t0, llm_metrics=m1, detail=f'fp={s1_fp[:10]}')
 
@@ -225,7 +237,7 @@ def run_pipeline(
 
     # ---------------- Stage 4: SQLite Layered Memory Management (L1+L2+L3) ----------------
     claims_fp = _files_sha(l3_files) if all(p.exists() for p in l3_files) else 'no_causal_claims'
-    l3_fp = _sha({'alignment': s2_fp, 'vec_fp': vec_fp, 'claims_fp': claims_fp, 'l3_policy': l3_policy})
+    l3_fp = _sha({'order': 'observed_at,ordinal', 'alignment': s2_fp, 'vec_fp': vec_fp, 'claims_fp': claims_fp, 'l3_policy': l3_policy})
     rel_cache_path = DEST / f'relations-{l3_fp[:12]}.sqlite3'
 
     # ---------------- Stage 5b: Context Assembly ----------------
@@ -279,7 +291,8 @@ def run_pipeline(
         from dbca_memory.benchmark.llm_runner import sanitize_tag
         nat_dir = OUT / f'native_mem0_pure_{sanitize_tag(backend)}_{sanitize_tag(ext_mdl)}'
         nat_versioned = nat_dir / f'native_inputs_{nat_search_fp}.json'
-        if nat_versioned.exists():
+        if (nat_versioned.exists() and not json.loads(nat_versioned.read_bytes())
+                .get('stage_metrics', {}).get('unresolved')):
             native_file = nat_versioned
             _record('5c_native_mem0', 'REUSED', time.perf_counter() - t0, detail=nat_versioned.name)
         else:
@@ -364,13 +377,14 @@ def run_pipeline(
     judge_tag = f'judge_{sanitize_tag(jdg_backend)}_{sanitize_tag(jdg_mdl)}'
     scores_path = reader_dir / judge_tag / 'scores.json'
     t0 = time.perf_counter()
+    manifest = json.loads((reader_dir / 'manifest.json').read_bytes())
+    answers = [reader_dir / f'{mode}.json' for mode in manifest['modes']]
     judge_fp = _sha([JUDGE_SCRIPT_SHA, questions(selected, references=True),
-                     _files_sha(_answer_files(reader_dir)), jdg_backend, jdg_mdl, reasoning_effort,
+                     _files_sha(answers), jdg_backend, jdg_mdl, reasoning_effort,
                      api_cache_id(_resolve_openai_url_and_key(None, None)[0]) if jdg_backend == 'openai' else ''])
     judge_key = f'j_fp_{reader_subdir}_{judge_tag}'
     if scores_path.exists() and state.get(judge_key) == [judge_fp, _files_sha([scores_path])]:
-        summary_md = summarize(ablation_dir, subdir=reader_subdir, judge_folder=judge_tag)
-        _record('7_judge_summarize', 'REUSED', time.perf_counter() - t0, detail=f'{judge_tag}')
+        _record('7_judge', 'REUSED', time.perf_counter() - t0, detail=f'{judge_tag}')
     else:
         _, m7 = judge_answers(
             ablation_dir_name,
@@ -383,18 +397,29 @@ def run_pipeline(
             workers=judge_workers if judge_workers is not None else workers,
             max_llm_concurrency=max_llm_concurrency,
         )
-        summary_md = summarize(ablation_dir, subdir=reader_subdir, judge_folder=judge_tag)
-        state[judge_key] = [judge_fp, _files_sha([scores_path])]
+        if m7.get('unresolved'):
+            state.pop(judge_key, None)
+        else:
+            state[judge_key] = [judge_fp, _files_sha([scores_path])]
         _atomic_write_json(state_path, state)
-        _record('7_judge_summarize', 'EXECUTED', time.perf_counter() - t0, llm_metrics=m7, detail=judge_tag)
+        _record('7_judge', 'EXECUTED', time.perf_counter() - t0, llm_metrics=m7, detail=judge_tag)
 
+    summary_md = None if scores_only else summarize(
+        ablation_dir, subdir=reader_subdir, judge_folder=judge_tag)
+    scores = json.loads(scores_path.read_bytes())
+    scored = {(row['group'], row['question_id']) for row in scores}
+    missing = {mode: [q for q in requested if (mode, q) not in scored] for mode in manifest['modes']}
     report = {
+        'requested_cases': requested,
+        'missing_by_mode': missing,
+        'complete': not any(missing.values()),
         'run': RUN,
         'cases': selected,
         'ablation_dir': str(ablation_dir),
         'reader_subdir': reader_subdir,
         'judge_folder': judge_tag,
-        'summary_md': str(summary_md),
+        'summary_md': str(summary_md) if summary_md else None,
+        'scores': str(scores_path),
         'stages': telemetry,
     }
     (DEST / 'latest_ablation.txt').write_text(ablation_dir_name, encoding='utf8')
@@ -440,6 +465,7 @@ def main():
     parser.add_argument('--direct-l3-limit', type=int, default=4)
     parser.add_argument('--modes', nargs='*', default=None)
     parser.add_argument('--reader-prompt-file', default=None)
+    parser.add_argument('--scores-only', action='store_true', help='Save individual verdicts without accuracy summaries')
     parser.add_argument('--with-native', action='store_true')
     parser.add_argument('--native-workers', type=int)
     parser.add_argument('--with-raw-rag', action='store_true')
@@ -467,6 +493,7 @@ def main():
         direct_l3_limit=args.direct_l3_limit,
         modes=args.modes,
         reader_prompt_file=args.reader_prompt_file,
+        scores_only=args.scores_only,
         with_native=args.with_native,
         native_workers=args.native_workers,
         with_raw_rag=args.with_raw_rag,

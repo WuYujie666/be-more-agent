@@ -1,11 +1,11 @@
 """Per-question independent reader for layered ablation and native Mem0 baselines."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 from statistics import mean
 
 from dbca_memory.benchmark.llm_runner import (
+    run_stage_jobs,
     default_model,
     format_stage_metrics,
     run_cached,
@@ -170,10 +170,10 @@ def run_reader(
         })
 
     with track_stage('reader') as stage_stats:
-        with ThreadPoolExecutor(max_workers=1 if dry_run else workers) as pool:
-            results = list(pool.map(_exec, jobs))
+        results = run_stage_jobs(_exec, jobs, workers, stage_stats, out_dir,
+                                 lambda j: dict(mode=j[0], qid=j[1]), dry_run=dry_run)
 
-    by_mode = {}
+    by_mode = {mode: {} for mode in selected_modes}
     for mode, qid, entry in results:
         by_mode.setdefault(mode, {})[qid] = entry
 

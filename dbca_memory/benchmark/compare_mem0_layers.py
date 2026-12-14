@@ -80,7 +80,7 @@ def build_ablation(
                 for eid, i, j, _role, subject, attr, _body in old.execute("""
                     SELECT e.id,s.ordinal,m.turn_index,m.role,e.subject,e.attribute,e.body
                     FROM episodes e JOIN messages m ON m.id=e.message_id JOIN sessions s ON s.id=m.session_id
-                    WHERE e.user_id=? ORDER BY s.ordinal,m.turn_index,e.id""", (user,)):
+                    WHERE e.user_id=? ORDER BY s.observed_at,s.ordinal,m.turn_index,e.id""", (user,)):
                     claims = facts.get(eid, [])
                     link(db, user, str(eid), subject, attr, [(i, j)], claims)
             if db.execute('PRAGMA foreign_key_check').fetchall():
