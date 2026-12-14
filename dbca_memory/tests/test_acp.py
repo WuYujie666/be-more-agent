@@ -69,5 +69,10 @@ class PoolTest(unittest.TestCase):
             url, key = ll._resolve_openai_url_and_key()
             self.assertEqual((url, key), ('https://maas.qianwenaiapi.com/compatible-mode/v1', 'dummy'))
             self.assertEqual(ll.default_model('openai'), 'qwen3.7-flash')
+            self.assertEqual(ll.api_options(), {'extra_body': {'enable_thinking': False}})
+            self.assertNotEqual(ll.api_cache_id(url), url)
+            with patch.dict(os.environ, DBCA_QWEN='0'):
+                self.assertEqual(ll.api_options(), {})
+                self.assertEqual(ll.api_cache_id(url), url)
             with self.assertRaises(ValueError):
                 ll._resolve_openai_url_and_key('https://example.com')

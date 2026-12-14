@@ -26,6 +26,8 @@ from dbca_memory.benchmark.llm_runner import (
     default_model,
     format_stage_metrics,
     _resolve_openai_url_and_key,
+    api_cache_id,
+    api_options,
     _atomic_write_json,
     check_quota,
     run_cached,
@@ -153,7 +155,7 @@ def _run_one_case(
     ingest_fp = _case_ingest_fingerprint(
         qid, sess_list, backend=backend, mdl=mdl,
         reasoning_effort=reasoning_effort,
-        endpoint=url if backend == 'openai' else '',
+        endpoint=api_cache_id(url) if backend == 'openai' else '',
     )
     # Do not overwrite previous experimental databases on configuration changes.
     case_dir = case_dir / ingest_fp[:16]
@@ -197,6 +199,7 @@ def _run_one_case(
                     if backend in ('agy', 'acp'):  # run_cached already holds a slot
                         return generate(*args, **kwargs)
                     # Use the same cache and scheduler without changing Mem0's own call.
+                    kwargs.update(api_options())
                     payload = dump(['native_mem0_pc_v3', args, kwargs])
                     rec = run_cached(
                         payload, backend=backend, model=mdl, base_url=url,
@@ -361,7 +364,7 @@ def run_native_mem0(
         for qid, kind, _asked, q, sess_list in plan:
             fp = _case_ingest_fingerprint(qid, sess_list, backend=backend, mdl=mdl,
                                           reasoning_effort=reasoning_effort,
-                                          endpoint=url if backend == 'openai' else '')
+                                          endpoint=api_cache_id(url) if backend == 'openai' else '')
             marker = (target_dir / 'cases' / qid / fp[:16] / 'ingest_done.json').exists()
             print(f'    - {qid:16s} [{kind:25s}] {len(sess_list):2d} sessions (persisted={marker}) | {q[:36]}')
         return target_dir
@@ -399,7 +402,7 @@ def run_native_mem0(
 
     print(format_stage_metrics(stage_stats), flush=True)
     search_fp = native_search_key(selected, top_k, threshold, limit, reasoning_effort,
-                                  url if backend == 'openai' else '')
+                                  api_cache_id(url) if backend == 'openai' else '')
     payload = {
         'mode': 'native_mem0',
         'backend': backend,

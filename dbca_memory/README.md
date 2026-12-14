@@ -80,7 +80,7 @@ python -m dbca_memory.benchmark.db_perf_bench --repeats 50
 
 ### 千问按量付费与本地进程池
 
-千问模式只读取本机 `dbca_memory/qwenAPI.txt` 中的单行密钥，固定访问[千问 AI 平台按量付费接口](https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/workbuddy)。该文件已加入 Git 忽略列表。提取和答题默认用 `qwen3.7-flash`，裁判默认用 `qwen3.8-flash`。下面的单题实验会处理该题的全部历史会话并产生费用。
+千问模式只读取本机 `dbca_memory/qwenAPI.txt` 中的单行密钥，固定访问[千问 AI 平台按量付费接口](https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/workbuddy)。该文件已加入 Git 忽略列表。提取和答题默认用 `qwen3.7-flash`，裁判默认用 `qwen3.8-flash`。千问模式下所有阶段（含原生 Mem0）均传入 `enable_thinking=false`，旧版未指定思考模式的请求不会命中此缓存。下面的单题实验会处理该题的全部历史会话并产生费用。
 
 ```powershell
 $env:DBCA_QWEN = '1'

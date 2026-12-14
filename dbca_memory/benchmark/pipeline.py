@@ -25,6 +25,7 @@ from dbca_memory.benchmark.alignment import align
 from dbca_memory.benchmark.llm_runner import (
     _atomic_write_json,
     _resolve_openai_url_and_key,
+    api_cache_id,
     default_judge_model,
     default_model,
     set_max_concurrency,
@@ -132,7 +133,7 @@ def run_pipeline(
 
     source_fp = histories(selected)
     question_fp = questions(selected)
-    endpoint = _resolve_openai_url_and_key(None, None)[0] if backend == 'openai' else ''
+    endpoint = api_cache_id(_resolve_openai_url_and_key(None, None)[0]) if backend == 'openai' else ''
     state_path = OUT / 'pipeline_state.json'
     state = json.loads(state_path.read_text(encoding='utf8')) if state_path.exists() else {}
     telemetry = []
@@ -356,7 +357,7 @@ def run_pipeline(
     t0 = time.perf_counter()
     judge_fp = _sha([JUDGE_SCRIPT_SHA, questions(selected, references=True),
                      _files_sha(_answer_files(reader_dir)), jdg_backend, jdg_mdl, reasoning_effort,
-                     _resolve_openai_url_and_key(None, None)[0] if jdg_backend == 'openai' else ''])
+                     api_cache_id(_resolve_openai_url_and_key(None, None)[0]) if jdg_backend == 'openai' else ''])
     judge_key = f'j_fp_{reader_subdir}_{judge_tag}'
     if scores_path.exists() and state.get(judge_key) == [judge_fp, _files_sha([scores_path])]:
         summary_md = summarize(ablation_dir, subdir=reader_subdir, judge_folder=judge_tag)

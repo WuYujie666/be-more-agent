@@ -39,6 +39,7 @@ def summarize(index_dir, *, subdir='reader_v3', judge_folder=None):
     answers_by_mode = {m: json.loads((base / f'{m}.json').read_bytes()) for m in modes}
     qids = sorted({v['question_id'] for v in votes}, key=lambda q: CASES.index(q) if q in CASES else 9999)
     db = source(ROOT / 'evaluation.sqlite3')
+    relations = source(index_dir / 'relations.sqlite3') if retrieval else None
     rows = []
     for qid in qids:
         kind, question, ids, evidence = db.execute(
@@ -49,7 +50,10 @@ def summarize(index_dir, *, subdir='reader_v3', judge_folder=None):
         row = dict(qid=qid, kind=kind, is_abstention=qid.endswith('_abs'), question=question)
         if qid in retrieval:
             hits = retrieval[qid]['hits']
-            sessions = [h['metadata']['session'] for h in hits]
+            # SQLite L2 hits carry a memory ID. Resolve the original turn from its evidence.
+            sessions = [relations.execute(
+                'SELECT ordinal FROM sources WHERE user_id=? AND memory_id=? ORDER BY ordinal,turn LIMIT 1',
+                (qid, h['id'])).fetchone()[0] for h in hits]
             row['sessions'] = sessions
             if not qid.endswith('_abs') and gold:
                 row['missing'] = sorted(gold.difference(sessions))
@@ -67,6 +71,8 @@ def summarize(index_dir, *, subdir='reader_v3', judge_folder=None):
                 row[f'{m}_latency_s'] = rec['latency_s']
         rows.append(row)
     db.close()
+    if relations is not None:
+        relations.close()
 
     (base / 'metrics.json').write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding='utf8')
 

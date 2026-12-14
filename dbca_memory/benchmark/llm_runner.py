@@ -320,12 +320,16 @@ class _PermanentLLMError(RuntimeError):
     """Non-retryable configuration error (missing binary, missing API key, etc.)."""
 
 
+class _SchemaMismatch(ValueError):
+    pass
+
+
 def _is_transient_error(exc):
     if is_exhausted(exc) or isinstance(exc, _PermanentLLMError):
         return False
     if isinstance(exc, subprocess.TimeoutExpired):
         return True
-    if isinstance(exc, json.JSONDecodeError):
+    if isinstance(exc, (json.JSONDecodeError, _SchemaMismatch)):
         return True
     msg = str(exc).lower()
     transient_markers = (
@@ -470,6 +474,15 @@ def _call_gemini(prompt, *, model, schema, workdir, log_path, timeout):
     return proc.stdout.decode('utf8').strip()
 
 
+def api_options():
+    return {'extra_body': {'enable_thinking': False}} if os.environ.get('DBCA_QWEN') == '1' else {}
+
+
+def api_cache_id(url):
+    # Include transport options in cache keys without modifying the actual request URL.
+    return url + '#enable_thinking=false' if url and api_options() else url
+
+
 def _resolve_openai_url_and_key(base_url=None, api_key_env=None):
     if os.environ.get('DBCA_QWEN') == '1':
         endpoint = 'https://maas.qianwenaiapi.com/compatible-mode/v1'
@@ -511,7 +524,7 @@ def _call_openai(prompt, *, model, schema, base_url=None, api_key_env=None, time
     }
     if schema is not None:
         kwargs['response_format'] = {'type': 'json_object'}
-    resp = client.chat.completions.create(**kwargs)
+    resp = client.chat.completions.create(**kwargs, **api_options())
     usage = None
     if getattr(resp, 'usage', None) is not None:
         usage = {
@@ -569,7 +582,7 @@ def run_cached(
         reasoning_effort=reasoning_effort,
         prompt=prompt,
         schema=schema,
-        base_url=resolved_url,
+        base_url=api_cache_id(resolved_url),
     )
     short16 = full_hash[:16]
     stem = f'{prefix}-{short16}' if prefix else short16
@@ -705,6 +718,8 @@ def run_cached(
                 if usage:
                     record['usage'] = usage
                 if not _validate_record_payload(record, schema, validate):
+                    if backend == 'openai' and schema and api_options():
+                        raise _SchemaMismatch(f'Invalid Qwen schema for {stem}')
                     raise ValueError(f'LLM output failed validation for {stem}')
 
                 _bump('actual_llm_calls')
