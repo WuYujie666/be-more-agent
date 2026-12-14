@@ -1,0 +1,1002 @@
+[
+  {
+    "qid": "01493427",
+    "ingest_fingerprint": "45f48beeadb0c9220dd3d3fd5ec94a612d826dd96d4da62dcdae5998478646e5",
+    "sessions": 46,
+    "stored_memories": 278,
+    "add_events": 278,
+    "add_errors": 0,
+    "ingest_total_s": 23.658,
+    "ingest_ms_per_session": 514.28
+  },
+  {
+    "qid": "0862e8bf",
+    "ingest_fingerprint": "dc15e3b39a4e73469319a747d386c1186a7257848007408230dced79ec32478b",
+    "sessions": 47,
+    "stored_memories": 256,
+    "add_events": 256,
+    "add_errors": 0,
+    "ingest_total_s": 539.134,
+    "ingest_ms_per_session": 11470.79
+  },
+  {
+    "qid": "09d032c9",
+    "ingest_fingerprint": "567658cfff6dd5864e769388f161aacc501525150d198d7a3df85994f966cf61",
+    "sessions": 42,
+    "stored_memories": 270,
+    "add_events": 270,
+    "add_errors": 0,
+    "ingest_total_s": 356.772,
+    "ingest_ms_per_session": 8494.53
+  },
+  {
+    "qid": "0bc8ad92",
+    "ingest_fingerprint": "8d5b0dc6a1eb2e3ebab827dffb65a8f03d1ec31650b866122e2d19155d4c2ed7",
+    "sessions": 48,
+    "stored_memories": 251,
+    "add_events": 251,
+    "add_errors": 0,
+    "ingest_total_s": 22.474,
+    "ingest_ms_per_session": 468.17
+  },
+  {
+    "qid": "15745da0_abs",
+    "ingest_fingerprint": "03da5236d75b3723d0caf663907caa9862f8703f2f6bf607f6923a6868769301",
+    "sessions": 50,
+    "stored_memories": 282,
+    "add_events": 282,
+    "add_errors": 0,
+    "ingest_total_s": 414.685,
+    "ingest_ms_per_session": 8293.69
+  },
+  {
+    "qid": "157a136e",
+    "ingest_fingerprint": "bb7688b7945337a2d66cf809858029074094987314f02a4dfe5a44eab6d0a0d3",
+    "sessions": 47,
+    "stored_memories": 251,
+    "add_events": 251,
+    "add_errors": 0,
+    "ingest_total_s": 22.028,
+    "ingest_ms_per_session": 468.64
+  },
+  {
+    "qid": "16c90bf4",
+    "ingest_fingerprint": "0b9e85d60f441f42edbe1e6fde3e0bc2cc7d611ab35d4767578ed39ee1654adc",
+    "sessions": 53,
+    "stored_memories": 238,
+    "add_events": 238,
+    "add_errors": 0,
+    "ingest_total_s": 533.968,
+    "ingest_ms_per_session": 10074.84
+  },
+  {
+    "qid": "195a1a1b",
+    "ingest_fingerprint": "642aacdf8c32c71ebbd703f8f178833a87b31166841a0da31f893a2965710c89",
+    "sessions": 45,
+    "stored_memories": 289,
+    "add_events": 289,
+    "add_errors": 0,
+    "ingest_total_s": 363.033,
+    "ingest_ms_per_session": 8067.37
+  },
+  {
+    "qid": "1a8a66a6",
+    "ingest_fingerprint": "da323e64deeea11804a2c35ff1ec6e45d061a8c61fa27d76ec3970ce944fa304",
+    "sessions": 51,
+    "stored_memories": 291,
+    "add_events": 291,
+    "add_errors": 0,
+    "ingest_total_s": 150.665,
+    "ingest_ms_per_session": 2954.17
+  },
+  {
+    "qid": "1c0ddc50",
+    "ingest_fingerprint": "13bc47c6c5d6ba7d14a78e903f554412c291dd76314f6ea00b7cd094d6c82e8d",
+    "sessions": 50,
+    "stored_memories": 314,
+    "add_events": 314,
+    "add_errors": 0,
+    "ingest_total_s": 121.174,
+    "ingest_ms_per_session": 2423.44
+  },
+  {
+    "qid": "1d4da289",
+    "ingest_fingerprint": "7967b2b1cb3ae129c2627d6f67011fd2c0060a9ef577fa603b79dcbed577fd25",
+    "sessions": 54,
+    "stored_memories": 304,
+    "add_events": 304,
+    "add_errors": 0,
+    "ingest_total_s": 421.965,
+    "ingest_ms_per_session": 7814.14
+  },
+  {
+    "qid": "2133c1b5_abs",
+    "ingest_fingerprint": "91f496f7addbeb8c21e938e8658b8b340c88634a94a392eac66ed8bd9274b1df",
+    "sessions": 49,
+    "stored_memories": 304,
+    "add_events": 304,
+    "add_errors": 0,
+    "ingest_total_s": 425.11,
+    "ingest_ms_per_session": 8675.69
+  },
+  {
+    "qid": "21436231",
+    "ingest_fingerprint": "c715bde642dea409d45a34ea27de6994b69c66b2b0a1a4ab8c95c003d5229775",
+    "sessions": 50,
+    "stored_memories": 294,
+    "add_events": 294,
+    "add_errors": 0,
+    "ingest_total_s": 118.255,
+    "ingest_ms_per_session": 2365.08
+  },
+  {
+    "qid": "26bdc477",
+    "ingest_fingerprint": "64c9be868bb8ab3dd9a8fd49e8b777ecf46b437b410a4a6b39fa602e6db549de",
+    "sessions": 47,
+    "stored_memories": 278,
+    "add_events": 278,
+    "add_errors": 0,
+    "ingest_total_s": 367.97,
+    "ingest_ms_per_session": 7829.13
+  },
+  {
+    "qid": "27016adc",
+    "ingest_fingerprint": "aa73932b6757355fa943c29b7245e6de811f76d4b9322cc9314d59fab4b4ac61",
+    "sessions": 43,
+    "stored_memories": 270,
+    "add_events": 270,
+    "add_errors": 0,
+    "ingest_total_s": 351.373,
+    "ingest_ms_per_session": 8171.44
+  },
+  {
+    "qid": "28bcfaac",
+    "ingest_fingerprint": "a8340d6166195027a6ba208b1de5f82e4687cb8e3d187fc6c9be96cb42dab4c0",
+    "sessions": 49,
+    "stored_memories": 279,
+    "add_events": 279,
+    "add_errors": 0,
+    "ingest_total_s": 359.102,
+    "ingest_ms_per_session": 7328.59
+  },
+  {
+    "qid": "2ebe6c92",
+    "ingest_fingerprint": "bb1a6872bc78c4c917c03ccc6eb0bcfc86f6c317bd8f854475088a75d1871a5f",
+    "sessions": 46,
+    "stored_memories": 273,
+    "add_events": 273,
+    "add_errors": 0,
+    "ingest_total_s": 388.994,
+    "ingest_ms_per_session": 8456.36
+  },
+  {
+    "qid": "36b9f61e",
+    "ingest_fingerprint": "707ebe71e123ab79a08c1204b23ba075da8e542ff0f67d361e3f47be349fd657",
+    "sessions": 47,
+    "stored_memories": 285,
+    "add_events": 285,
+    "add_errors": 0,
+    "ingest_total_s": 357.123,
+    "ingest_ms_per_session": 7598.35
+  },
+  {
+    "qid": "37d43f65",
+    "ingest_fingerprint": "266b36e68eda28890d65e73d76eca5d6e6aa86bc8c3dd0c5394cd3241fe60739",
+    "sessions": 48,
+    "stored_memories": 253,
+    "add_events": 253,
+    "add_errors": 0,
+    "ingest_total_s": 328.951,
+    "ingest_ms_per_session": 6853.12
+  },
+  {
+    "qid": "3fe836c9",
+    "ingest_fingerprint": "d0c9d59903579345ab0a1de1368261c5ee9e051a16579549d83f48ca614f4b7f",
+    "sessions": 45,
+    "stored_memories": 251,
+    "add_events": 251,
+    "add_errors": 0,
+    "ingest_total_s": 379.757,
+    "ingest_ms_per_session": 8439.02
+  },
+  {
+    "qid": "42ec0761",
+    "ingest_fingerprint": "82e77e11e42902b304b545eda9811fb1873f00e4e9034a72eed44eb05eee966e",
+    "sessions": 46,
+    "stored_memories": 247,
+    "add_events": 247,
+    "add_errors": 0,
+    "ingest_total_s": 200.61,
+    "ingest_ms_per_session": 4361.06
+  },
+  {
+    "qid": "488d3006",
+    "ingest_fingerprint": "f57c3ac2e6c10786a42b3c96ad5f7739aaafadfee2fdd1ef2a7fa01df7bd7a66",
+    "sessions": 45,
+    "stored_memories": 278,
+    "add_events": 278,
+    "add_errors": 0,
+    "ingest_total_s": 211.415,
+    "ingest_ms_per_session": 4698.09
+  },
+  {
+    "qid": "4b24c848",
+    "ingest_fingerprint": "d5a23aba222be0da6b216075c632588fc6c090bd91283e15b825788b434f6148",
+    "sessions": 47,
+    "stored_memories": 305,
+    "add_events": 305,
+    "add_errors": 0,
+    "ingest_total_s": 624.765,
+    "ingest_ms_per_session": 13292.84
+  },
+  {
+    "qid": "4d6b87c8",
+    "ingest_fingerprint": "18917389437336f662f3c55f33e9e7a70ff097d26fe9373e749cd44f7b707694",
+    "sessions": 51,
+    "stored_memories": 262,
+    "add_events": 262,
+    "add_errors": 0,
+    "ingest_total_s": 433.663,
+    "ingest_ms_per_session": 8503.17
+  },
+  {
+    "qid": "5025383b",
+    "ingest_fingerprint": "03d001d5e9f29875824539f704a78e81c7ef1e410de703b30990e78ac767e57e",
+    "sessions": 45,
+    "stored_memories": 268,
+    "add_events": 268,
+    "add_errors": 0,
+    "ingest_total_s": 407.17,
+    "ingest_ms_per_session": 9048.19
+  },
+  {
+    "qid": "51a45a95",
+    "ingest_fingerprint": "77e5ac08f7ca818c8bad859ec892ba3aee22ac45a5d7597477345ac91e9f5086",
+    "sessions": 49,
+    "stored_memories": 294,
+    "add_events": 294,
+    "add_errors": 0,
+    "ingest_total_s": 626.439,
+    "ingest_ms_per_session": 12784.45
+  },
+  {
+    "qid": "55241a1f",
+    "ingest_fingerprint": "e8554d9bdb54c0573bee61e63bf42c1048f320780693693ce5a977e5df4e3f45",
+    "sessions": 49,
+    "stored_memories": 261,
+    "add_events": 261,
+    "add_errors": 0,
+    "ingest_total_s": 617.189,
+    "ingest_ms_per_session": 12595.66
+  },
+  {
+    "qid": "5831f84d",
+    "ingest_fingerprint": "1d5aa9e90f0a8f5221bb805a3ead4b7f5ccfafe62b9f0ab1272beb04657839ca",
+    "sessions": 40,
+    "stored_memories": 231,
+    "add_events": 231,
+    "add_errors": 0,
+    "ingest_total_s": 95.904,
+    "ingest_ms_per_session": 2397.58
+  },
+  {
+    "qid": "58470ed2",
+    "ingest_fingerprint": "6dab14f2b12fd0bf59b66e3d7bf8c57f75e39fb816f10b18f99da6a41bffca43",
+    "sessions": 49,
+    "stored_memories": 253,
+    "add_events": 253,
+    "add_errors": 0,
+    "ingest_total_s": 605.192,
+    "ingest_ms_per_session": 12350.84
+  },
+  {
+    "qid": "5a7937c8",
+    "ingest_fingerprint": "6b74a7a1029daa01ccfa6968d6d155d9daabb0080f7ec9db23a244e9158b57b0",
+    "sessions": 41,
+    "stored_memories": 256,
+    "add_events": 256,
+    "add_errors": 0,
+    "ingest_total_s": 598.483,
+    "ingest_ms_per_session": 14597.12
+  },
+  {
+    "qid": "603deb26",
+    "ingest_fingerprint": "a7fda58c39ba52a6e1b41d3e491e48c28f5916419f3145cf2a8885a2b2f135e7",
+    "sessions": 48,
+    "stored_memories": 278,
+    "add_events": 278,
+    "add_errors": 0,
+    "ingest_total_s": 581.986,
+    "ingest_ms_per_session": 12124.69
+  },
+  {
+    "qid": "60bf93ed_abs",
+    "ingest_fingerprint": "c09a6d30714d639e8688f4db86d25b76659163afe7ef81489381029c716a4318",
+    "sessions": 50,
+    "stored_memories": 286,
+    "add_events": 286,
+    "add_errors": 0,
+    "ingest_total_s": 127.964,
+    "ingest_ms_per_session": 2559.26
+  },
+  {
+    "qid": "67e0d0f2",
+    "ingest_fingerprint": "4c458b9b21dffd9870d1c0c71311755cea899e7c298da1125deb9c58392d9fd4",
+    "sessions": 51,
+    "stored_memories": 282,
+    "add_events": 282,
+    "add_errors": 0,
+    "ingest_total_s": 617.657,
+    "ingest_ms_per_session": 12110.89
+  },
+  {
+    "qid": "681a1674",
+    "ingest_fingerprint": "57922caedc28afee5aafec39553a3c9ae21e3eb67b8b509f931b7f1837246827",
+    "sessions": 48,
+    "stored_memories": 291,
+    "add_events": 291,
+    "add_errors": 0,
+    "ingest_total_s": 621.017,
+    "ingest_ms_per_session": 12937.84
+  },
+  {
+    "qid": "6aeb4375",
+    "ingest_fingerprint": "c4504fed035d2977efb27bb2e5a3e34c60c41dacee724214637eb8c8ac184ff3",
+    "sessions": 47,
+    "stored_memories": 256,
+    "add_events": 256,
+    "add_errors": 0,
+    "ingest_total_s": 571.286,
+    "ingest_ms_per_session": 12154.88
+  },
+  {
+    "qid": "6cb6f249",
+    "ingest_fingerprint": "27e5fd020f3f1134f0020de19d158df8965e7e9e77dfc4a09d5be8cb10b4f3c3",
+    "sessions": 41,
+    "stored_memories": 250,
+    "add_events": 250,
+    "add_errors": 0,
+    "ingest_total_s": 603.81,
+    "ingest_ms_per_session": 14727.05
+  },
+  {
+    "qid": "7024f17c",
+    "ingest_fingerprint": "e925838f8a2d2303fe27739770ecf6c04271680a68211f953fa4df23cfa7d334",
+    "sessions": 47,
+    "stored_memories": 317,
+    "add_events": 317,
+    "add_errors": 0,
+    "ingest_total_s": 624.271,
+    "ingest_ms_per_session": 13282.34
+  },
+  {
+    "qid": "720133ac",
+    "ingest_fingerprint": "a0144a90d3f5dc60d32af577340be761f0476d79e7879ea5f09d6b9bf5eb9150",
+    "sessions": 47,
+    "stored_memories": 276,
+    "add_events": 276,
+    "add_errors": 0,
+    "ingest_total_s": 612.7,
+    "ingest_ms_per_session": 13036.13
+  },
+  {
+    "qid": "75499fd8",
+    "ingest_fingerprint": "0b536ea1769ccb8a1639592b26f06f588b6c70a89406600080cf9e567574345f",
+    "sessions": 51,
+    "stored_memories": 286,
+    "add_events": 286,
+    "add_errors": 0,
+    "ingest_total_s": 799.656,
+    "ingest_ms_per_session": 15679.51
+  },
+  {
+    "qid": "75832dbd",
+    "ingest_fingerprint": "724f2812907673aaef892d46f3d4f8cbfa3cb35486be499da203f25c8de50ba1",
+    "sessions": 48,
+    "stored_memories": 291,
+    "add_events": 291,
+    "add_errors": 0,
+    "ingest_total_s": 801.531,
+    "ingest_ms_per_session": 16698.53
+  },
+  {
+    "qid": "76d63226",
+    "ingest_fingerprint": "fb863c9f0d24971eeae3212b22eedc1cb1c6ae54c804e746f439df248be189df",
+    "sessions": 48,
+    "stored_memories": 283,
+    "add_events": 283,
+    "add_errors": 0,
+    "ingest_total_s": 830.056,
+    "ingest_ms_per_session": 17292.79
+  },
+  {
+    "qid": "778164c6",
+    "ingest_fingerprint": "312083dfd61aaf89be4f953369edeb68d7a707a3c04155bbd5f21a81774ab91e",
+    "sessions": 50,
+    "stored_memories": 279,
+    "add_events": 279,
+    "add_errors": 0,
+    "ingest_total_s": 572.107,
+    "ingest_ms_per_session": 11442.13
+  },
+  {
+    "qid": "77eafa52",
+    "ingest_fingerprint": "46c5ccf61ec241c820defc7132281c48898d1f15c9c531c0e3bc418bbb6c43d0",
+    "sessions": 51,
+    "stored_memories": 275,
+    "add_events": 275,
+    "add_errors": 0,
+    "ingest_total_s": 398.838,
+    "ingest_ms_per_session": 7820.32
+  },
+  {
+    "qid": "8464fc84",
+    "ingest_fingerprint": "5b780312bd738919564ca475acf877d96387a3e0f4810b691d03bd65fb173f78",
+    "sessions": 44,
+    "stored_memories": 288,
+    "add_events": 288,
+    "add_errors": 0,
+    "ingest_total_s": 390.459,
+    "ingest_ms_per_session": 8874.05
+  },
+  {
+    "qid": "86f00804",
+    "ingest_fingerprint": "0b4657fd61e219535ba65476426871066ccd4eeaecda48b8864ff67f8272e677",
+    "sessions": 41,
+    "stored_memories": 287,
+    "add_events": 287,
+    "add_errors": 0,
+    "ingest_total_s": 387.931,
+    "ingest_ms_per_session": 9461.71
+  },
+  {
+    "qid": "92a0aa75",
+    "ingest_fingerprint": "6451ea01c472338e7499b325ef72fc4ca65f7aee68fc11e5c08943fa46f57aeb",
+    "sessions": 41,
+    "stored_memories": 276,
+    "add_events": 276,
+    "add_errors": 0,
+    "ingest_total_s": 38.061,
+    "ingest_ms_per_session": 928.3
+  },
+  {
+    "qid": "94f70d80",
+    "ingest_fingerprint": "37ebfab2c48d2542594b4d61d8f9d582a3da47d6b573e464ea609bff11738120",
+    "sessions": 48,
+    "stored_memories": 237,
+    "add_events": 237,
+    "add_errors": 0,
+    "ingest_total_s": 374.547,
+    "ingest_ms_per_session": 7803.03
+  },
+  {
+    "qid": "95228167",
+    "ingest_fingerprint": "7c8795478ab9d2622e9418220e7b17d45232a4e0a4ac8ddfd2e90d432ebed949",
+    "sessions": 47,
+    "stored_memories": 258,
+    "add_events": 258,
+    "add_errors": 0,
+    "ingest_total_s": 568.056,
+    "ingest_ms_per_session": 12086.28
+  },
+  {
+    "qid": "982b5123",
+    "ingest_fingerprint": "d6a65713c9bacbaafcd1c5acaa2e4b12fc517bfc05a063c83a2f79ba3d2bdbb6",
+    "sessions": 47,
+    "stored_memories": 272,
+    "add_events": 272,
+    "add_errors": 0,
+    "ingest_total_s": 412.408,
+    "ingest_ms_per_session": 8774.63
+  },
+  {
+    "qid": "9bbe84a2",
+    "ingest_fingerprint": "4196e9405b50c10e79bcae7542217e756accead0ebd7a525561df46246ff6e72",
+    "sessions": 46,
+    "stored_memories": 260,
+    "add_events": 260,
+    "add_errors": 0,
+    "ingest_total_s": 386.236,
+    "ingest_ms_per_session": 8396.41
+  },
+  {
+    "qid": "9ee3ecd6",
+    "ingest_fingerprint": "def0b7d300b1574bfda17e04a4dd5ed969b6a940f3084fd715aecf429f48bb07",
+    "sessions": 48,
+    "stored_memories": 239,
+    "add_events": 239,
+    "add_errors": 0,
+    "ingest_total_s": 369.335,
+    "ingest_ms_per_session": 7694.46
+  },
+  {
+    "qid": "a06e4cfe",
+    "ingest_fingerprint": "12b282409b11abd542d8c334a33fbc028487761dc0693a7ffe6a3f88d17a0c78",
+    "sessions": 53,
+    "stored_memories": 273,
+    "add_events": 273,
+    "add_errors": 0,
+    "ingest_total_s": 409.799,
+    "ingest_ms_per_session": 7732.03
+  },
+  {
+    "qid": "a08a253f",
+    "ingest_fingerprint": "a19384f1d40e4c3034403d344a868281231fad90a8eed6e22920083a1f4ecb7d",
+    "sessions": 52,
+    "stored_memories": 277,
+    "add_events": 277,
+    "add_errors": 0,
+    "ingest_total_s": 95.371,
+    "ingest_ms_per_session": 1834.01
+  },
+  {
+    "qid": "a3332713",
+    "ingest_fingerprint": "57fa8f0a121dbc1724a25106286eb2ca794c6aea494b63872a3ff0d6bc51a613",
+    "sessions": 42,
+    "stored_memories": 254,
+    "add_events": 254,
+    "add_errors": 0,
+    "ingest_total_s": 386.572,
+    "ingest_ms_per_session": 9204.08
+  },
+  {
+    "qid": "a4996e51",
+    "ingest_fingerprint": "a8118f01083241b67a4b1b1393c7da012b91be99cfa5cf4da0735a7ff4891b6c",
+    "sessions": 46,
+    "stored_memories": 287,
+    "add_events": 287,
+    "add_errors": 0,
+    "ingest_total_s": 224.489,
+    "ingest_ms_per_session": 4880.18
+  },
+  {
+    "qid": "a96c20ee_abs",
+    "ingest_fingerprint": "824470db2031ae0e140bd5a164daeb0d0bf33bd3f12b3c2c64dc61e532bdd16d",
+    "sessions": 53,
+    "stored_memories": 313,
+    "add_events": 313,
+    "add_errors": 0,
+    "ingest_total_s": 251.815,
+    "ingest_ms_per_session": 4751.2
+  },
+  {
+    "qid": "af082822",
+    "ingest_fingerprint": "a4f20132d86a11b7c83073953da09ea081554c9468a3410983c190844c19fa19",
+    "sessions": 42,
+    "stored_memories": 266,
+    "add_events": 266,
+    "add_errors": 0,
+    "ingest_total_s": 81.199,
+    "ingest_ms_per_session": 1933.29
+  },
+  {
+    "qid": "b0479f84",
+    "ingest_fingerprint": "2726d898ea4e19a8d09b37535f9d1ce1a23b01f89bc91e906b576d2031d4d106",
+    "sessions": 47,
+    "stored_memories": 294,
+    "add_events": 294,
+    "add_errors": 0,
+    "ingest_total_s": 84.323,
+    "ingest_ms_per_session": 1793.74
+  },
+  {
+    "qid": "b3c15d39",
+    "ingest_fingerprint": "fe06e931e1e3e15ecb4a0a938bb2f2685dc9397cb6da70bfe8c7bb3ebf3b24d0",
+    "sessions": 50,
+    "stored_memories": 253,
+    "add_events": 253,
+    "add_errors": 0,
+    "ingest_total_s": 202.772,
+    "ingest_ms_per_session": 4055.41
+  },
+  {
+    "qid": "bc149d6b",
+    "ingest_fingerprint": "12e7ded8df428b201c4ffa950c2f16b9132cdf59f82ba920635e8f988f2bd0b7",
+    "sessions": 45,
+    "stored_memories": 243,
+    "add_events": 243,
+    "add_errors": 0,
+    "ingest_total_s": 194.359,
+    "ingest_ms_per_session": 4319.06
+  },
+  {
+    "qid": "c19f7a0b",
+    "ingest_fingerprint": "fe19a2d9b316f35d2b43c33e80d1821aae6f26113e40509fe1b0a74805e48a41",
+    "sessions": 44,
+    "stored_memories": 282,
+    "add_events": 282,
+    "add_errors": 0,
+    "ingest_total_s": 112.0,
+    "ingest_ms_per_session": 2545.13
+  },
+  {
+    "qid": "c6853660",
+    "ingest_fingerprint": "8c202b819fa8eeed597575a8ad44935a7c5e70b7b5ac930fbce6803ba3c7c847",
+    "sessions": 45,
+    "stored_memories": 277,
+    "add_events": 277,
+    "add_errors": 0,
+    "ingest_total_s": 239.46,
+    "ingest_ms_per_session": 5321.29
+  },
+  {
+    "qid": "c8f1aeed",
+    "ingest_fingerprint": "3959f326a68e937cb5259509609f1b2ab2abc012337e220b8b185974b6542a5b",
+    "sessions": 48,
+    "stored_memories": 275,
+    "add_events": 275,
+    "add_errors": 0,
+    "ingest_total_s": 244.865,
+    "ingest_ms_per_session": 5101.34
+  },
+  {
+    "qid": "c960da58",
+    "ingest_fingerprint": "0c710e5e5078cdff2146cafceac912a7c300891ccf3d03a67fce733ff832bb42",
+    "sessions": 43,
+    "stored_memories": 243,
+    "add_events": 243,
+    "add_errors": 0,
+    "ingest_total_s": 202.58,
+    "ingest_ms_per_session": 4711.15
+  },
+  {
+    "qid": "cc539528",
+    "ingest_fingerprint": "89d767d246a0e5eb67687f813ceed186da72ab039108d5b1570a9eb7f492ccc3",
+    "sessions": 46,
+    "stored_memories": 270,
+    "add_events": 270,
+    "add_errors": 0,
+    "ingest_total_s": 212.279,
+    "ingest_ms_per_session": 4614.73
+  },
+  {
+    "qid": "ceb54acb",
+    "ingest_fingerprint": "67856a778ab0e33b3ff88df1691fface0effa3078e8eafd6c5ce186fdfb7180b",
+    "sessions": 47,
+    "stored_memories": 267,
+    "add_events": 267,
+    "add_errors": 0,
+    "ingest_total_s": 209.261,
+    "ingest_ms_per_session": 4452.35
+  },
+  {
+    "qid": "cf22b7bf",
+    "ingest_fingerprint": "e81f96efdd49250d678b1b2de6384e272e5727077dc26692c016450e85a880ef",
+    "sessions": 54,
+    "stored_memories": 291,
+    "add_events": 291,
+    "add_errors": 0,
+    "ingest_total_s": 230.251,
+    "ingest_ms_per_session": 4263.87
+  },
+  {
+    "qid": "d52b4f67",
+    "ingest_fingerprint": "9ac96fb545065e27787d4004aaeade044cad58f9d9b7376fb987b763704a1ded",
+    "sessions": 51,
+    "stored_memories": 265,
+    "add_events": 265,
+    "add_errors": 0,
+    "ingest_total_s": 218.96,
+    "ingest_ms_per_session": 4293.3
+  },
+  {
+    "qid": "d6062bb9",
+    "ingest_fingerprint": "aaa34a4274edbe5f818e91927e197a4365f58ddcbf47dbbc52eefcd7b43b9f49",
+    "sessions": 50,
+    "stored_memories": 291,
+    "add_events": 291,
+    "add_errors": 0,
+    "ingest_total_s": 232.888,
+    "ingest_ms_per_session": 4657.72
+  },
+  {
+    "qid": "dad224aa",
+    "ingest_fingerprint": "9367cfc1cf12010f253a51c5faaf83ce6b6a7b7970cfbd31523db2d707632670",
+    "sessions": 46,
+    "stored_memories": 242,
+    "add_events": 242,
+    "add_errors": 0,
+    "ingest_total_s": 203.912,
+    "ingest_ms_per_session": 4432.85
+  },
+  {
+    "qid": "dc439ea3",
+    "ingest_fingerprint": "a3f61ef296fee5f270ea90245a216fab2d2098523d3d4df0b5fa324f3b33dd51",
+    "sessions": 46,
+    "stored_memories": 253,
+    "add_events": 253,
+    "add_errors": 0,
+    "ingest_total_s": 404.089,
+    "ingest_ms_per_session": 8784.52
+  },
+  {
+    "qid": "e56a43b9",
+    "ingest_fingerprint": "85f50b8a065fe868f8f62e3f3a52138956ec7ef8fff74f9abba9515a925ec299",
+    "sessions": 45,
+    "stored_memories": 276,
+    "add_events": 276,
+    "add_errors": 0,
+    "ingest_total_s": 458.735,
+    "ingest_ms_per_session": 10194.08
+  },
+  {
+    "qid": "eac54add",
+    "ingest_fingerprint": "04b7f3abe9fd549cb0d126be2f4722368fcfdad5b467e7c2939d698ce5be23c3",
+    "sessions": 42,
+    "stored_memories": 263,
+    "add_events": 263,
+    "add_errors": 0,
+    "ingest_total_s": 134.161,
+    "ingest_ms_per_session": 3194.26
+  },
+  {
+    "qid": "ec81a493",
+    "ingest_fingerprint": "d2402bb51a153fd6687d3ed72b5dca56c3d4c514023fa7b4ebee89acc8a9484e",
+    "sessions": 51,
+    "stored_memories": 254,
+    "add_events": 254,
+    "add_errors": 0,
+    "ingest_total_s": 508.78,
+    "ingest_ms_per_session": 9976.05
+  },
+  {
+    "qid": "eeda8a6d_abs",
+    "ingest_fingerprint": "40a6ab61a64969393866af5b6cbc723ffc65d9020174620459d9f5a9109279c3",
+    "sessions": 48,
+    "stored_memories": 252,
+    "add_events": 252,
+    "add_errors": 0,
+    "ingest_total_s": 466.801,
+    "ingest_ms_per_session": 9725.01
+  },
+  {
+    "qid": "ef9cf60a",
+    "ingest_fingerprint": "a3bba3199a46e8e2eb0ef4ee53b49bfae4890cb01821981393cae51279ac3f9c",
+    "sessions": 54,
+    "stored_memories": 284,
+    "add_events": 284,
+    "add_errors": 0,
+    "ingest_total_s": 519.875,
+    "ingest_ms_per_session": 9627.29
+  },
+  {
+    "qid": "f685340e",
+    "ingest_fingerprint": "9253aa92c73675f5154dd3ae2eeda857f95df302979a67c038399f50d9a90308",
+    "sessions": 40,
+    "stored_memories": 260,
+    "add_events": 260,
+    "add_errors": 0,
+    "ingest_total_s": 480.865,
+    "ingest_ms_per_session": 12021.6
+  },
+  {
+    "qid": "gpt4_18c2b244",
+    "ingest_fingerprint": "245f4491a586e139fd9d915e26a204e84721e6ed5def4564b8420ac159b4ab22",
+    "sessions": 44,
+    "stored_memories": 276,
+    "add_events": 276,
+    "add_errors": 0,
+    "ingest_total_s": 524.811,
+    "ingest_ms_per_session": 11927.51
+  },
+  {
+    "qid": "gpt4_1916e0ea",
+    "ingest_fingerprint": "df69391fca0e94380525c21289b6e60d97cdb5480d430ae76fe2e985cde9f61d",
+    "sessions": 56,
+    "stored_memories": 304,
+    "add_events": 304,
+    "add_errors": 0,
+    "ingest_total_s": 96.628,
+    "ingest_ms_per_session": 1725.43
+  },
+  {
+    "qid": "gpt4_2ba83207",
+    "ingest_fingerprint": "d62b8393ce70101ad58ab3a627013b3605e4e8aca9ce8ac8e4ad3a355bbd49e4",
+    "sessions": 53,
+    "stored_memories": 298,
+    "add_events": 298,
+    "add_errors": 0,
+    "ingest_total_s": 91.428,
+    "ingest_ms_per_session": 1725.03
+  },
+  {
+    "qid": "gpt4_2f584639",
+    "ingest_fingerprint": "f50857981330715085992a5694e86a06619e2814d3b361423ada37042763b937",
+    "sessions": 45,
+    "stored_memories": 283,
+    "add_events": 283,
+    "add_errors": 0,
+    "ingest_total_s": 77.602,
+    "ingest_ms_per_session": 1724.45
+  },
+  {
+    "qid": "gpt4_4929293b",
+    "ingest_fingerprint": "0eaf1a018e685c3d5ac0844e4441e69208f22fdb96933cc0f24d2bead9457502",
+    "sessions": 47,
+    "stored_memories": 279,
+    "add_events": 279,
+    "add_errors": 0,
+    "ingest_total_s": 117.737,
+    "ingest_ms_per_session": 2505.01
+  },
+  {
+    "qid": "gpt4_4edbafa2",
+    "ingest_fingerprint": "b08e8d0d61305fc628f15111e426d971467018d8694ddc9c42e59bcc08f6347a",
+    "sessions": 38,
+    "stored_memories": 242,
+    "add_events": 242,
+    "add_errors": 0,
+    "ingest_total_s": 503.762,
+    "ingest_ms_per_session": 13256.88
+  },
+  {
+    "qid": "gpt4_5dcc0aab",
+    "ingest_fingerprint": "81b90c4fd574bce736a39f86cbe95fe48d035611a55c42d2a35e722efe3a12e9",
+    "sessions": 49,
+    "stored_memories": 273,
+    "add_events": 273,
+    "add_errors": 0,
+    "ingest_total_s": 122.126,
+    "ingest_ms_per_session": 2492.34
+  },
+  {
+    "qid": "gpt4_68e94287",
+    "ingest_fingerprint": "5f31bad94ad4307dee60bd1ace4e095ed7d387f48284da860a6f5f0988ed0bc0",
+    "sessions": 49,
+    "stored_memories": 291,
+    "add_events": 291,
+    "add_errors": 0,
+    "ingest_total_s": 142.723,
+    "ingest_ms_per_session": 2912.59
+  },
+  {
+    "qid": "gpt4_68e94288",
+    "ingest_fingerprint": "cd440e318e5019286023e51266428c4990f26514d4bfcc652d8a3b3156ec3ebc",
+    "sessions": 43,
+    "stored_memories": 307,
+    "add_events": 307,
+    "add_errors": 0,
+    "ingest_total_s": 153.108,
+    "ingest_ms_per_session": 3560.61
+  },
+  {
+    "qid": "gpt4_74aed68e",
+    "ingest_fingerprint": "86f5169e281da33f43a1637c586565a880f32d27235f2c1bdb63f86dcbc475ec",
+    "sessions": 44,
+    "stored_memories": 270,
+    "add_events": 270,
+    "add_errors": 0,
+    "ingest_total_s": 148.031,
+    "ingest_ms_per_session": 3364.22
+  },
+  {
+    "qid": "gpt4_7abb270c",
+    "ingest_fingerprint": "5265ecf46a64046a188d293326e2c697275902ed88f027ce68d58147649161e2",
+    "sessions": 48,
+    "stored_memories": 299,
+    "add_events": 299,
+    "add_errors": 0,
+    "ingest_total_s": 176.947,
+    "ingest_ms_per_session": 3686.36
+  },
+  {
+    "qid": "gpt4_7de946e7",
+    "ingest_fingerprint": "24428907a6ba78a8c148e895442bfe88934088336e202dff26745a4d98b1cb02",
+    "sessions": 48,
+    "stored_memories": 270,
+    "add_events": 270,
+    "add_errors": 0,
+    "ingest_total_s": 175.525,
+    "ingest_ms_per_session": 3656.73
+  },
+  {
+    "qid": "gpt4_7f6b06db",
+    "ingest_fingerprint": "821ba4f600544492bbe71f173ec82d8e23bbd48b4905f322f19f8dfd9456a56e",
+    "sessions": 51,
+    "stored_memories": 299,
+    "add_events": 299,
+    "add_errors": 0,
+    "ingest_total_s": 186.573,
+    "ingest_ms_per_session": 3658.27
+  },
+  {
+    "qid": "gpt4_8279ba02",
+    "ingest_fingerprint": "29ce5a1cf395b339358bb4fd1194a9ff2b48fec7acafedeedf6ad5a69ded2db4",
+    "sessions": 46,
+    "stored_memories": 243,
+    "add_events": 243,
+    "add_errors": 0,
+    "ingest_total_s": 157.779,
+    "ingest_ms_per_session": 3429.95
+  },
+  {
+    "qid": "gpt4_88806d6e",
+    "ingest_fingerprint": "2dfb6f2551fafa39231e3c1017917a1bfffbb1f0e1ef6aa24ac741e565b2797d",
+    "sessions": 46,
+    "stored_memories": 241,
+    "add_events": 241,
+    "add_errors": 0,
+    "ingest_total_s": 160.495,
+    "ingest_ms_per_session": 3489.01
+  },
+  {
+    "qid": "gpt4_93159ced",
+    "ingest_fingerprint": "4a387b04689ddd3d8122d9464f9206770a6ae7fa9a53e2e4c8b37a85c0e7b730",
+    "sessions": 42,
+    "stored_memories": 265,
+    "add_events": 265,
+    "add_errors": 0,
+    "ingest_total_s": 180.388,
+    "ingest_ms_per_session": 4294.92
+  },
+  {
+    "qid": "gpt4_93f6379c",
+    "ingest_fingerprint": "d4b72d67084444b91d41c1e7438de1d66b096394d202a8bc3a840d9d2c4a0707",
+    "sessions": 42,
+    "stored_memories": 289,
+    "add_events": 289,
+    "add_errors": 0,
+    "ingest_total_s": 186.054,
+    "ingest_ms_per_session": 4429.82
+  },
+  {
+    "qid": "gpt4_a2d1d1f6",
+    "ingest_fingerprint": "eb481493bb0b4b36acd02a4074a5a158cf2b0167ffb3b12a59a8b306b51cda76",
+    "sessions": 44,
+    "stored_memories": 269,
+    "add_events": 269,
+    "add_errors": 0,
+    "ingest_total_s": 190.846,
+    "ingest_ms_per_session": 4337.38
+  },
+  {
+    "qid": "gpt4_c27434e8_abs",
+    "ingest_fingerprint": "6556256a9e5bafdbbe1ae48c7f7b0c27cef62e6f7421d835c7ff8f0374719b0f",
+    "sessions": 47,
+    "stored_memories": 295,
+    "add_events": 295,
+    "add_errors": 0,
+    "ingest_total_s": 223.639,
+    "ingest_ms_per_session": 4758.24
+  },
+  {
+    "qid": "gpt4_d9af6064",
+    "ingest_fingerprint": "3995e5cedd83c71a00c8a3f54e7e3f52f8a7ec5a320c7f5c85f2b5cfda582fc2",
+    "sessions": 51,
+    "stored_memories": 272,
+    "add_events": 272,
+    "add_errors": 0,
+    "ingest_total_s": 215.691,
+    "ingest_ms_per_session": 4229.22
+  },
+  {
+    "qid": "gpt4_e05b82a6",
+    "ingest_fingerprint": "3a20245f62f8ad2c48de57e77f6127e217d4fc00c690ca24c64c59f4a3b959d7",
+    "sessions": 45,
+    "stored_memories": 289,
+    "add_events": 289,
+    "add_errors": 0,
+    "ingest_total_s": 222.289,
+    "ingest_ms_per_session": 4939.74
+  },
+  {
+    "qid": "gpt4_e072b769",
+    "ingest_fingerprint": "9c4668d1f849eb19ff5e37665563bb1a41721c8e14cc23f99eeea7d67f1d65c1",
+    "sessions": 45,
+    "stored_memories": 271,
+    "add_events": 271,
+    "add_errors": 0,
+    "ingest_total_s": 201.897,
+    "ingest_ms_per_session": 4486.57
+  },
+  {
+    "qid": "gpt4_ec93e27f",
+    "ingest_fingerprint": "61d24b10724cccfedd7535a366aa664107899266a0ab2769fee93d035a231112",
+    "sessions": 46,
+    "stored_memories": 292,
+    "add_events": 292,
+    "add_errors": 0,
+    "ingest_total_s": 226.115,
+    "ingest_ms_per_session": 4915.52
+  }
+]

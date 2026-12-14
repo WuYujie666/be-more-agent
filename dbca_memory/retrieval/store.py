@@ -22,13 +22,13 @@ class BenchmarkEmbedding(FastEmbedEmbedding):
         self.config.embedding_dims = self.dense_model.embedding_size
 
 
-def create_store(directory, *, url='http://127.0.0.1:1', model='offline', key='unused'):
+def create_store(directory, *, url='http://127.0.0.1:1', model='offline', key='unused', max_tokens=1200):
     directory = Path(directory)
     EmbedderFactory.provider_to_class['fastembed'] = __name__ + '.BenchmarkEmbedding'
     store = Memory.from_config({
         'llm': {'provider': 'deepseek', 'config': {
             'model': model, 'api_key': key, 'deepseek_base_url': url,
-            'max_tokens': 1200, 'temperature': 0.0}},
+            'max_tokens': max_tokens, 'temperature': 0.0}},
         'embedder': {'provider': 'fastembed', 'config': {
             'model': 'BAAI/bge-small-zh-v1.5', 'embedding_dims': 512}},
         'vector_store': {'provider': 'qdrant', 'config': {

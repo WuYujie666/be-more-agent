@@ -7,6 +7,7 @@ Decouples:
      persisted Native Mem0 DB and runs `store.search(top_k, threshold)` with ZERO LLM calls.
 """
 import argparse
+from contextlib import nullcontext
 import hashlib
 import json
 import os
@@ -39,6 +40,35 @@ from dbca_memory.benchmark.llm_runner import (
 )
 
 _THREAD_STATE = threading.local()
+
+MEM0_EXTRACTION_JSON_SCHEMA = {
+    'type': 'json_schema',
+    'json_schema': {
+        'name': 'mem0_additive_extraction',
+        'strict': True,
+        'schema': {
+            'type': 'object',
+            'properties': {
+                'memory': {
+                    'type': 'array',
+                    'items': {
+                        'type': 'object',
+                        'properties': {
+                            'id': {'type': 'string'},
+                            'text': {'type': 'string'},
+                            'attributed_to': {'type': 'string', 'enum': ['user', 'assistant']},
+                            'linked_memory_ids': {'type': 'array', 'items': {'type': 'string'}},
+                        },
+                        'required': ['id', 'text', 'attributed_to'],
+                        'additionalProperties': False,
+                    },
+                },
+            },
+            'required': ['memory'],
+            'additionalProperties': False,
+        },
+    },
+}
 
 
 def _dir_bytes(path):
@@ -128,7 +158,7 @@ def _make_prompt_patch(orig_gen):
     return wrapped
 
 
-def _case_ingest_fingerprint(qid, sess_list, *, backend, mdl, reasoning_effort, endpoint=""):
+def _case_ingest_fingerprint(qid, sess_list, *, backend, mdl, reasoning_effort, endpoint="", zh_prompt=False):
     payload = {
         'qid': qid,
         'sessions': sess_list,
@@ -139,14 +169,16 @@ def _case_ingest_fingerprint(qid, sess_list, *, backend, mdl, reasoning_effort, 
         'reasoning_effort': reasoning_effort if backend in ('codex', 'agy', 'acp') else '',
         'embedder': 'BAAI/bge-small-zh-v1.5+Qdrant/bm25+jieba',
     }
+    if zh_prompt:
+        payload['zh_prompt'] = True
     return hashlib.sha256(dump(payload).encode('utf8')).hexdigest()
 
 
-def _open_case_store(case_dir, *, backend, url, mdl, key):
+def _open_case_store(case_dir, *, backend, url, mdl, key, max_tokens=1200):
     from dbca_memory.retrieval.store import create_store
     if backend in ('agy', 'acp'):
         return create_store(case_dir)
-    store = create_store(case_dir, url=url, model=mdl, key=key)
+    store = create_store(case_dir, url=url, model=mdl, key=key, max_tokens=max_tokens)
     # Mem0 owns each user's DB. Only the HTTP client is shared between users.
     store.llm.client.close()
     store.llm.client = shared_client(url, key)
@@ -156,12 +188,13 @@ def _open_case_store(case_dir, *, backend, url, mdl, key):
 def _run_one_case(
     qid, kind, asked, question, sess_list, *,
     case_dir, backend, url, mdl, key, top_k, threshold, limit, reasoning_effort,
-    force_ingest=False,
+    force_ingest=False, zh_prompt=False,
 ):
     ingest_fp = _case_ingest_fingerprint(
         qid, sess_list, backend=backend, mdl=mdl,
         reasoning_effort=reasoning_effort,
         endpoint=api_cache_id(url) if backend == 'openai' else '',
+        zh_prompt=zh_prompt,
     )
     # Do not overwrite previous experimental databases on configuration changes.
     case_dir = case_dir / ingest_fp[:16]
@@ -188,7 +221,8 @@ def _run_one_case(
         case_dir.mkdir(parents=True, exist_ok=True)
 
         store = _open_case_store(
-            case_dir, backend=backend, url=url, mdl=mdl, key=key
+            case_dir, backend=backend, url=url, mdl=mdl, key=key,
+            max_tokens=4096 if zh_prompt else 1200,
         )
         try:
             if backend in ('agy', 'acp'):
@@ -206,11 +240,15 @@ def _run_one_case(
                         return generate(*args, **kwargs)
                     # Use the same cache and scheduler without changing Mem0's own call.
                     kwargs.update(api_options())
-                    payload = dump(['native_mem0_pc_v3', args, kwargs])
+                    cache_tag = 'native_mem0_pc_v3_zh' if zh_prompt else 'native_mem0_pc_v3'
+                    payload = dump([cache_tag, args, kwargs])
+                    call_kwargs = dict(kwargs)
+                    if zh_prompt and call_kwargs.get('response_format') == {'type': 'json_object'}:
+                        call_kwargs['response_format'] = MEM0_EXTRACTION_JSON_SCHEMA
                     rec = run_cached(
                         payload, backend=backend, model=mdl, base_url=url,
                         cache_dir=case_dir / 'llm_cache', prefix='mem0',
-                        generate=lambda: generate(*args, **kwargs), validate=_validate_memory,
+                        generate=lambda: generate(*args, **call_kwargs), validate=_validate_memory,
                     )
                     return dump(_validate_memory(rec['text']))
                 except Exception as exc:
@@ -340,6 +378,7 @@ def run_native_mem0(
     threshold=0.1,
     limit=4600,
     force_ingest=False,
+    zh_prompt=False,
     dry_run=False,
 ):
     defaults = concurrency_defaults(backend)
@@ -372,16 +411,18 @@ def run_native_mem0(
     sessions_db.close()
     gold_db.close()
 
-    target_dir = Path(out_dir) if out_dir else (OUT / f'native_mem0_pure_{sanitize_tag(backend)}_{sanitize_tag(mdl)}')
+    default_prefix = 'native_mem0_zh' if zh_prompt else 'native_mem0_pure'
+    target_dir = Path(out_dir) if out_dir else (OUT / f'{default_prefix}_{sanitize_tag(backend)}_{sanitize_tag(mdl)}')
 
     if dry_run:
-        print(f'[DRY-RUN] Native Mem0 (infer=True) baseline -> {target_dir}')
+        print(f'[DRY-RUN] Native Mem0 (infer=True, zh_prompt={zh_prompt}) baseline -> {target_dir}')
         print(f'  Backend: {backend} | endpoint: {url} | model: {mdl} | workers: {workers}')
         print(f'  Selected questions: {len(plan)} | Total sessions: {total_sessions} | Total turns: {total_turns}')
         for qid, kind, _asked, q, sess_list in plan:
             fp = _case_ingest_fingerprint(qid, sess_list, backend=backend, mdl=mdl,
                                           reasoning_effort=reasoning_effort,
-                                          endpoint=api_cache_id(url) if backend == 'openai' else '')
+                                          endpoint=api_cache_id(url) if backend == 'openai' else '',
+                                          zh_prompt=zh_prompt)
             marker = (target_dir / 'cases' / qid / fp[:16] / 'ingest_done.json').exists()
             print(f'    - {qid:16s} [{kind:25s}] {len(sess_list):2d} sessions (persisted={marker}) | {q[:36]}')
         return target_dir
@@ -398,9 +439,15 @@ def run_native_mem0(
     from dbca_memory.retrieval.zh_keywords import mem0_zh
 
     orig_gen = mem0_main.generate_additive_extraction_prompt
+    if zh_prompt:
+        from dbca_memory.benchmark.mem0_zh_prompt import ADDITIVE_EXTRACTION_PROMPT_ZH
+        sys_prompt_ctx = patch.object(mem0_main, 'ADDITIVE_EXTRACTION_PROMPT', ADDITIVE_EXTRACTION_PROMPT_ZH)
+    else:
+        sys_prompt_ctx = nullcontext()
     with track_stage('native_mem0') as stage_stats:
         with patch.dict(os.environ, MEM0_TELEMETRY='false', MEM0_DIR=str(target_dir / 'meta')), \
              mem0_zh(), \
+             sys_prompt_ctx, \
              patch.object(
                  mem0_main,
                  'generate_additive_extraction_prompt',
@@ -412,6 +459,7 @@ def run_native_mem0(
                     backend=backend, url=url, mdl=mdl, key=key,
                     top_k=top_k, threshold=threshold, limit=limit,
                     reasoning_effort=reasoning_effort, force_ingest=force_ingest,
+                    zh_prompt=zh_prompt,
                 )
 
             items = run_stage_jobs(run_case, plan, workers, stage_stats, target_dir,
@@ -463,6 +511,8 @@ def main():
     parser.add_argument('--limit', type=int, default=4600)
     parser.add_argument('--force-ingest', action='store_true',
                         help='Force rebuild of Native Mem0 DB even if persisted ingest_done.json matches')
+    parser.add_argument('--zh-prompt', action='store_true',
+                        help='Use 1:1 Chinese localized ADDITIVE_EXTRACTION_PROMPT for Mem0-ZH baseline')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     run_native_mem0(
@@ -480,6 +530,7 @@ def main():
         threshold=args.threshold,
         limit=args.limit,
         force_ingest=args.force_ingest,
+        zh_prompt=args.zh_prompt,
         dry_run=args.dry_run,
     )
 

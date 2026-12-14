@@ -1,0 +1,802 @@
+[
+  {
+    "group": "native_mem0",
+    "question_id": "01493427",
+    "label": false,
+    "key": "native_mem0-01493427-37395bb2f515840f",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "0862e8bf",
+    "label": true,
+    "key": "native_mem0-0862e8bf-f9ab380e664a0f43",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "09d032c9",
+    "label": false,
+    "key": "native_mem0-09d032c9-3fcf8eec890735f7",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "0bc8ad92",
+    "label": true,
+    "key": "native_mem0-0bc8ad92-c13b065aaaf8db57",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "15745da0_abs",
+    "label": true,
+    "key": "native_mem0-15745da0_abs-efcfc31ac60872b8",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "157a136e",
+    "label": true,
+    "key": "native_mem0-157a136e-638a7bcff088619e",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "16c90bf4",
+    "label": true,
+    "key": "native_mem0-16c90bf4-a2a5ac3d876dd6d7",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "195a1a1b",
+    "label": true,
+    "key": "native_mem0-195a1a1b-d3e8fce9daff87ae",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "1a8a66a6",
+    "label": true,
+    "key": "native_mem0-1a8a66a6-ad18142a550bca35",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "1c0ddc50",
+    "label": false,
+    "key": "native_mem0-1c0ddc50-30596d3a748d9001",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "1d4da289",
+    "label": false,
+    "key": "native_mem0-1d4da289-33095bea47d6f7e6",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "2133c1b5_abs",
+    "label": false,
+    "key": "native_mem0-2133c1b5_abs-03e82354af6f4255",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "21436231",
+    "label": true,
+    "key": "native_mem0-21436231-eb4e879796b927ee",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "26bdc477",
+    "label": true,
+    "key": "native_mem0-26bdc477-ff143501c6a00e24",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "27016adc",
+    "label": false,
+    "key": "native_mem0-27016adc-57c6e9ebadda08b6",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "28bcfaac",
+    "label": true,
+    "key": "native_mem0-28bcfaac-a531d686c86f3a82",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "2ebe6c92",
+    "label": true,
+    "key": "native_mem0-2ebe6c92-f7233c310a2827b5",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "36b9f61e",
+    "label": false,
+    "key": "native_mem0-36b9f61e-53d1a2a978843cda",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "37d43f65",
+    "label": true,
+    "key": "l2_l3-37d43f65-bc57f6d3b6be8561",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "3fe836c9",
+    "label": true,
+    "key": "native_mem0-3fe836c9-4e19472ab48461f9",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "42ec0761",
+    "label": true,
+    "key": "native_mem0-42ec0761-5638415b2574e8b8",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "488d3006",
+    "label": true,
+    "key": "native_mem0-488d3006-5e0b54b259e7979c",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "4b24c848",
+    "label": false,
+    "key": "native_mem0-4b24c848-98244e28c87166f8",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "4d6b87c8",
+    "label": true,
+    "key": "native_mem0-4d6b87c8-27e1727559d484c7",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "5025383b",
+    "label": true,
+    "key": "native_mem0-5025383b-fe67d3f5486ac279",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "51a45a95",
+    "label": false,
+    "key": "native_mem0-51a45a95-f5c903b8ba717056",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "55241a1f",
+    "label": true,
+    "key": "native_mem0-55241a1f-eae75d08e2590a83",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "5831f84d",
+    "label": true,
+    "key": "native_mem0-5831f84d-4debf4b852fca2f0",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "58470ed2",
+    "label": false,
+    "key": "native_mem0-58470ed2-8a3614caa075b93d",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "5a7937c8",
+    "label": true,
+    "key": "native_mem0-5a7937c8-cfc95bf51c9202a0",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "603deb26",
+    "label": true,
+    "key": "native_mem0-603deb26-b622f7c4b9750f86",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "60bf93ed_abs",
+    "label": true,
+    "key": "native_mem0-60bf93ed_abs-bf4e484cd5de3151",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "67e0d0f2",
+    "label": true,
+    "key": "native_mem0-67e0d0f2-c1e6faea3eacf030",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "681a1674",
+    "label": false,
+    "key": "native_mem0-681a1674-81ca96e847f437b3",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "6aeb4375",
+    "label": false,
+    "key": "native_mem0-6aeb4375-ae2c8814d6638d54",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "6cb6f249",
+    "label": true,
+    "key": "native_mem0-6cb6f249-712eaa17edd8f01f",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "7024f17c",
+    "label": false,
+    "key": "native_mem0-7024f17c-bfd8276cfa200590",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "720133ac",
+    "label": true,
+    "key": "native_mem0-720133ac-be0b01f09068c6e2",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "75499fd8",
+    "label": true,
+    "key": "native_mem0-75499fd8-84e8c22d08a94ac3",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "75832dbd",
+    "label": true,
+    "key": "native_mem0-75832dbd-6f64aaf3a29ea3bc",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "76d63226",
+    "label": true,
+    "key": "native_mem0-76d63226-0b513fbae398f4a2",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "778164c6",
+    "label": false,
+    "key": "native_mem0-778164c6-9e7ca840f36b10a8",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "77eafa52",
+    "label": true,
+    "key": "native_mem0-77eafa52-2a2636d73dd7ecee",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "8464fc84",
+    "label": false,
+    "key": "native_mem0-8464fc84-871a4fd8ddc5a52b",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "86f00804",
+    "label": false,
+    "key": "native_mem0-86f00804-b7f5e60acfd24584",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "92a0aa75",
+    "label": false,
+    "key": "native_mem0-92a0aa75-73591b5b78840e96",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "94f70d80",
+    "label": true,
+    "key": "l2_only-94f70d80-5c3e99b42c5812b6",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "95228167",
+    "label": true,
+    "key": "native_mem0-95228167-1b9b1f6b4db75dc4",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "982b5123",
+    "label": false,
+    "key": "native_mem0-982b5123-8cae350129d7d8e9",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "9bbe84a2",
+    "label": true,
+    "key": "native_mem0-9bbe84a2-92c37ce400fbe795",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "9ee3ecd6",
+    "label": false,
+    "key": "native_mem0-9ee3ecd6-774171f96fc8d1d6",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "a06e4cfe",
+    "label": true,
+    "key": "native_mem0-a06e4cfe-2cb7a488dc8a6f1f",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "a08a253f",
+    "label": false,
+    "key": "native_mem0-a08a253f-0762d07185016f2f",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "a3332713",
+    "label": false,
+    "key": "native_mem0-a3332713-5c04c5550005dcda",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "a4996e51",
+    "label": true,
+    "key": "native_mem0-a4996e51-ac84e4c222e76262",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "a96c20ee_abs",
+    "label": false,
+    "key": "native_mem0-a96c20ee_abs-bae0adde014d6374",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "af082822",
+    "label": true,
+    "key": "native_mem0-af082822-0c5f620216707c85",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "b0479f84",
+    "label": false,
+    "key": "native_mem0-b0479f84-549585bd578aa5ff",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "b3c15d39",
+    "label": true,
+    "key": "native_mem0-b3c15d39-0019f452528489c2",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "bc149d6b",
+    "label": false,
+    "key": "native_mem0-bc149d6b-677457d383590195",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "c19f7a0b",
+    "label": true,
+    "key": "native_mem0-c19f7a0b-05048c04b5aad56a",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "c6853660",
+    "label": true,
+    "key": "native_mem0-c6853660-22c5cf212a0e88b9",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "c8f1aeed",
+    "label": false,
+    "key": "native_mem0-c8f1aeed-59019a452457f1a1",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "c960da58",
+    "label": true,
+    "key": "native_mem0-c960da58-59ba3f085f909222",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "cc539528",
+    "label": true,
+    "key": "native_mem0-cc539528-ec9db12613c1f76c",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "ceb54acb",
+    "label": true,
+    "key": "native_mem0-ceb54acb-c9e587f9d55db218",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "cf22b7bf",
+    "label": false,
+    "key": "native_mem0-cf22b7bf-8112952a4faa8303",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "d52b4f67",
+    "label": true,
+    "key": "l2_only-d52b4f67-dda35aefe7fc55f7",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "d6062bb9",
+    "label": false,
+    "key": "native_mem0-d6062bb9-09d5d776e2e3408f",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "dad224aa",
+    "label": false,
+    "key": "native_mem0-dad224aa-75cef030e1ca70c6",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "dc439ea3",
+    "label": false,
+    "key": "native_mem0-dc439ea3-e67d9513193fae3a",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "e56a43b9",
+    "label": true,
+    "key": "native_mem0-e56a43b9-6332c7ee3168fc13",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "eac54add",
+    "label": false,
+    "key": "native_mem0-eac54add-6ec549d7969d7854",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "ec81a493",
+    "label": false,
+    "key": "native_mem0-ec81a493-05c50fadece7f3bf",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "eeda8a6d_abs",
+    "label": true,
+    "key": "native_mem0-eeda8a6d_abs-87734b80ecb6ae60",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "ef9cf60a",
+    "label": true,
+    "key": "native_mem0-ef9cf60a-82faab6330497b70",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "f685340e",
+    "label": true,
+    "key": "native_mem0-f685340e-160c185b6ef677bd",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_18c2b244",
+    "label": true,
+    "key": "native_mem0-gpt4_18c2b244-6f34df870edb941d",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_1916e0ea",
+    "label": true,
+    "key": "native_mem0-gpt4_1916e0ea-4448069d4b751ee7",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_2ba83207",
+    "label": false,
+    "key": "native_mem0-gpt4_2ba83207-d507c49f4e02928d",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_2f584639",
+    "label": true,
+    "key": "native_mem0-gpt4_2f584639-c28e50ea43e0edfc",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_4929293b",
+    "label": true,
+    "key": "native_mem0-gpt4_4929293b-08fb1ea3a6dbc035",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_4edbafa2",
+    "label": true,
+    "key": "native_mem0-gpt4_4edbafa2-cd381a597cecb3ee",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_5dcc0aab",
+    "label": true,
+    "key": "l2_only-gpt4_5dcc0aab-7414a6faa64b6357",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_68e94287",
+    "label": true,
+    "key": "native_mem0-gpt4_68e94287-a65c0563eb461135",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_68e94288",
+    "label": true,
+    "key": "native_mem0-gpt4_68e94288-ce83456d469a095a",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_74aed68e",
+    "label": true,
+    "key": "native_mem0-gpt4_74aed68e-f5ad78c3a12bbdf6",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_7abb270c",
+    "label": false,
+    "key": "native_mem0-gpt4_7abb270c-0951d5a6ab4b6cdc",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_7de946e7",
+    "label": true,
+    "key": "native_mem0-gpt4_7de946e7-b132a8b10f776566",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_7f6b06db",
+    "label": false,
+    "key": "native_mem0-gpt4_7f6b06db-e84d983c6ea49476",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_8279ba02",
+    "label": true,
+    "key": "native_mem0-gpt4_8279ba02-3322db0d8639f6d6",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_88806d6e",
+    "label": true,
+    "key": "native_mem0-gpt4_88806d6e-19e3ca795e8f59f0",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_93159ced",
+    "label": true,
+    "key": "native_mem0-gpt4_93159ced-4e8dafcd19025df9",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_93f6379c",
+    "label": true,
+    "key": "native_mem0-gpt4_93f6379c-fee30cb2b9efb37c",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_a2d1d1f6",
+    "label": true,
+    "key": "native_mem0-gpt4_a2d1d1f6-6c0ff898fe1bff61",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_c27434e8_abs",
+    "label": false,
+    "key": "native_mem0-gpt4_c27434e8_abs-c85a6453605c41ce",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_d9af6064",
+    "label": true,
+    "key": "native_mem0-gpt4_d9af6064-b9f9732a6d59bffd",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_e05b82a6",
+    "label": true,
+    "key": "native_mem0-gpt4_e05b82a6-2a7b403efd60934f",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_e072b769",
+    "label": false,
+    "key": "native_mem0-gpt4_e072b769-154f2ae13e43c15d",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  },
+  {
+    "group": "native_mem0",
+    "question_id": "gpt4_ec93e27f",
+    "label": true,
+    "key": "native_mem0-gpt4_ec93e27f-9746ca17063207aa",
+    "backend": "openai",
+    "model": "qwen3.8-flash"
+  }
+]
