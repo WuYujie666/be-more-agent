@@ -6,6 +6,7 @@ __pycache__/
 .Python
 env/
 venv/
+.venv-wsl/
 .env
 
 # --- Large Models & Binaries (Auto-downloaded) ---
@@ -48,10 +49,12 @@ summaries.json
 
 # Local inference runtime and server logs
 runtime/
+/dbca_memory.zip
 cache/llama-server.log
 
 # Local embedding downloads
 cache/memory-models/
+cache/dbca-bm25/
 cache/huggingface/
 
 # Public benchmark downloads (pinned by experiment script)

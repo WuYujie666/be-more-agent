@@ -1,0 +1,87 @@
+{
+  "run": "smoke2_causal",
+  "reader": "gemini-4-hydrogen-low",
+  "judge": "gemini-4-neon-low",
+  "scores": [
+    {
+      "group": "l1_raw_rag_top10",
+      "qid": "830ce83f",
+      "correct": true
+    },
+    {
+      "group": "l1_raw_rag_top10",
+      "qid": "1903aded",
+      "correct": true
+    },
+    {
+      "group": "l1_raw_rag_budget",
+      "qid": "830ce83f",
+      "correct": false
+    },
+    {
+      "group": "l1_raw_rag_budget",
+      "qid": "1903aded",
+      "correct": true
+    },
+    {
+      "group": "native_mem0",
+      "qid": "830ce83f",
+      "correct": true
+    },
+    {
+      "group": "native_mem0",
+      "qid": "1903aded",
+      "correct": true
+    },
+    {
+      "group": "l2_only",
+      "qid": "830ce83f",
+      "correct": true
+    },
+    {
+      "group": "l2_only",
+      "qid": "1903aded",
+      "correct": true
+    },
+    {
+      "group": "l2_budget",
+      "qid": "830ce83f",
+      "correct": true
+    },
+    {
+      "group": "l2_budget",
+      "qid": "1903aded",
+      "correct": true
+    },
+    {
+      "group": "l2_l3",
+      "qid": "830ce83f",
+      "correct": true
+    },
+    {
+      "group": "l2_l3",
+      "qid": "1903aded",
+      "correct": true
+    },
+    {
+      "group": "l2_l1",
+      "qid": "830ce83f",
+      "correct": true
+    },
+    {
+      "group": "l2_l1",
+      "qid": "1903aded",
+      "correct": true
+    },
+    {
+      "group": "l2_l3_l1",
+      "qid": "830ce83f",
+      "correct": true
+    },
+    {
+      "group": "l2_l3_l1",
+      "qid": "1903aded",
+      "correct": true
+    }
+  ]
+}

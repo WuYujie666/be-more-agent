@@ -1,0 +1,79 @@
+{
+  "index": "index-12291402-7f2cc1b4-ablation-bd867aca",
+  "questions": 2,
+  "repeats": 50,
+  "row_counts": {
+    "sessions": 93,
+    "messages": 985,
+    "episodes": 294,
+    "sources": 294,
+    "facts": 147,
+    "fact_evidence": 147,
+    "current_facts": 144
+  },
+  "storage_bytes": {
+    "relations_sqlite": 1323008,
+    "qdrant_vectors": 1864316,
+    "mem0_history_db": 135168
+  },
+  "live_fk_violations": 0,
+  "latencies": {
+    "l1_provenance_join": {
+      "mean_ms": 0.336,
+      "p50_ms": 0.326,
+      "p95_ms": 0.394
+    },
+    "l3_evidence_join": {
+      "mean_ms": 0.313,
+      "p50_ms": 0.301,
+      "p95_ms": 0.37
+    },
+    "l3_direct_query": {
+      "mean_ms": 0.667,
+      "p50_ms": 0.694,
+      "p95_ms": 0.794
+    },
+    "ablation_contexts_all5": {
+      "mean_ms": 2.42,
+      "p50_ms": 2.504,
+      "p95_ms": 2.874
+    }
+  },
+  "consistency_checks": [
+    {
+      "name": "temporal_single_value_overwrite",
+      "passed": true,
+      "detail": "current=[('上海',)], closed=[('北京', '2026-02-01')]"
+    },
+    {
+      "name": "multi_evidence_deduplication",
+      "passed": true,
+      "detail": "beijing_evidence_count=2"
+    },
+    {
+      "name": "unique_index_one_current_enforced",
+      "passed": true,
+      "detail": "SQLite partial unique index rejected conflicting active single-valued fact"
+    },
+    {
+      "name": "cardinality_conflict_rejected",
+      "passed": true,
+      "detail": "Mixed single=True/False for same (subject, predicate) blocked"
+    },
+    {
+      "name": "trigger_prune_on_last_evidence_only",
+      "passed": true,
+      "detail": "after_1st_del=1, after_2nd_del=0, l1_messages=3"
+    },
+    {
+      "name": "invalid_edit_atomic_rollback",
+      "passed": true,
+      "detail": "Foreign key violation rolled back SQLite and skipped Qdrant update"
+    },
+    {
+      "name": "foreign_key_integrity",
+      "passed": true,
+      "detail": "fk_violations=0"
+    }
+  ]
+}

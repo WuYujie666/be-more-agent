@@ -1,5 +1,10 @@
 # 睡前陪伴机器人 🌙
 
+| 运行环境 | 入口 | 用途 |
+| --- | --- | --- |
+| 电脑 | [DBCA 记忆库实验](dbca_memory/README.md) · [汇报提纲与结果](dbca_memory/reports/brief.md) | 分层记忆、LongMemEval 评测、SQLite 性能实验 |
+| 树莓派 | [机器人启动脚本](start_agent.sh) · [在线记忆服务](memory_backend.py) | 下文的睡前陪伴机器人，使用原有运行环境 |
+
 **一个跑在树莓派上的中文语音睡前陪伴机器人**
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi-red) ![License](https://img.shields.io/badge/License-MIT-green)
